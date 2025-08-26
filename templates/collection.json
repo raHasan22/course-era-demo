@@ -1,0 +1,244 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "nxt_all_courses_hero_GQWcBV": {
+      "type": "nxt-allCourses-hero",
+      "blocks": {
+        "collection_card_airpzy": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "data-science",
+            "background_image": "shopify://shop_images/DB.png",
+            "big_card": true
+          }
+        },
+        "collection_card_MJhteT": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "business",
+            "background_image": "shopify://shop_images/Business.png",
+            "big_card": false
+          }
+        },
+        "collection_card_e7H4iJ": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "development",
+            "background_image": "shopify://shop_images/Dev.png",
+            "big_card": false
+          }
+        },
+        "collection_card_Ta44Q4": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "computer-science",
+            "background_image": "shopify://shop_images/CS.png",
+            "big_card": false
+          }
+        },
+        "collection_card_QAFATE": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "technology",
+            "background_image": "shopify://shop_images/Tech.png",
+            "big_card": false
+          }
+        },
+        "collection_card_6qJn8R": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "development",
+            "background_image": "shopify://shop_images/Dev.png",
+            "big_card": false
+          }
+        },
+        "collection_card_UggPyJ": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "data-science",
+            "background_image": "shopify://shop_images/DB.png",
+            "big_card": false
+          }
+        },
+        "collection_card_rWceWx": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "business",
+            "background_image": "shopify://shop_images/Business.png",
+            "big_card": false
+          }
+        },
+        "collection_card_xEPyeG": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "technology",
+            "background_image": "shopify://shop_images/Tech.png",
+            "big_card": false
+          }
+        },
+        "collection_card_C3JJ36": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "computer-science",
+            "background_image": "shopify://shop_images/CS.png",
+            "big_card": false
+          }
+        },
+        "collection_card_4fQgfd": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "technology",
+            "background_image": "shopify://shop_images/Tech.png",
+            "big_card": false
+          }
+        }
+      },
+      "block_order": [
+        "collection_card_airpzy",
+        "collection_card_MJhteT",
+        "collection_card_e7H4iJ",
+        "collection_card_Ta44Q4",
+        "collection_card_QAFATE",
+        "collection_card_6qJn8R",
+        "collection_card_UggPyJ",
+        "collection_card_rWceWx",
+        "collection_card_xEPyeG",
+        "collection_card_C3JJ36",
+        "collection_card_4fQgfd"
+      ],
+      "name": "NXT All Courses Hero",
+      "settings": {
+        "title": "Explore All Courses",
+        "sub_title": "Browse our complete course library and gain the skills you need to grow, adapt, and succeed in today's fast-changing world",
+        "grid_columns": "3",
+        "grid_columns_tablet": "3",
+        "grid_columns_mobile": "1",
+        "grid_gap": 24,
+        "card_min_height": 170,
+        "card_border_radius": 10,
+        "card_padding": 10,
+        "card_title_size": 36,
+        "card_title_weight": "500",
+        "padding_top": 160,
+        "padding_bottom": 100,
+        "section_margin_top": 75,
+        "background_image": "shopify://shop_images/all-bg.png",
+        "background_color": "#ffffff",
+        "show_navigation": true,
+        "nav_button_size": 50,
+        "nav_button_bg": "#ffffff",
+        "nav_button_color": "#1b1b1b"
+      }
+    },
+    "banner": {
+      "type": "main-collection-banner",
+      "blocks": {
+        "collection_tab_Dfg48r": {
+          "type": "collection_tab",
+          "settings": {
+            "collection": "data-science"
+          }
+        },
+        "collection_tab_WngWX7": {
+          "type": "collection_tab",
+          "settings": {
+            "collection": "technology"
+          }
+        },
+        "collection_tab_acBWJW": {
+          "type": "collection_tab",
+          "settings": {
+            "collection": "business"
+          }
+        }
+      },
+      "block_order": [
+        "collection_tab_Dfg48r",
+        "collection_tab_WngWX7",
+        "collection_tab_acBWJW"
+      ],
+      "settings": {
+        "show_collection_description": false,
+        "show_collection_image": false,
+        "show_all_collection_tab": true,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 12,
+        "columns_desktop": 3,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-2",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "enable_filtering": false,
+        "filter_type": "horizontal",
+        "enable_sorting": false,
+        "padding_top": 32,
+        "padding_bottom": 100
+      }
+    },
+    "nxt_faq_section_kVcpat": {
+      "type": "nxt-faq-section",
+      "blocks": {
+        "faq_item_8VhKhK": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is Babbel for Business?",
+            "answer": "<p>This is the answer to your first question.</p>"
+          }
+        },
+        "faq_item_iEgWUn": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How does Babbel for Business work?",
+            "answer": "<p>This is the answer to your second question.</p>"
+          }
+        },
+        "faq_item_af73Lw": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your question?",
+            "answer": "<p>Your answer goes here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_8VhKhK",
+        "faq_item_iEgWUn",
+        "faq_item_af73Lw"
+      ],
+      "name": "SA FAQ Section",
+      "settings": {
+        "title": "Frequently asked questions",
+        "title_color": "#151515",
+        "title_size": 1.3,
+        "button_color": "#7612fa",
+        "question_color": "#151515",
+        "answer_color": "#636363",
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    }
+  },
+  "order": [
+    "nxt_all_courses_hero_GQWcBV",
+    "banner",
+    "product-grid",
+    "nxt_faq_section_kVcpat"
+  ]
+}

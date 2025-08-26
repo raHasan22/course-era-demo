@@ -1,0 +1,291 @@
+{% comment %}
+  SRS Categories Section
+  A dynamic section for displaying category cards with two block types:
+  1. Collection cards - dynamically pull from Shopify collections
+  2. Custom cards - manually configured static cards
+{% endcomment %}
+
+<style>
+    .srs-categories-section {
+        padding: 84px 20px;
+        background-color: #F8F2FF;
+    }
+    .srs-categories-section * {
+        margin: 0;
+        text-decoration: none;
+    }
+    .srs-categories-section .srs-container {
+        max-width: 1229px;
+        margin: 0 auto;
+    }
+    
+    .srs-categories-wrapper {
+        background: #F8F2FF;
+        padding: 84px 0;
+    }
+    
+    .srs-categories-title {
+        text-align: center;
+        color: #1B1B1B;
+        font-size: 56px;
+        font-family: Roboto, sans-serif;
+        font-weight: 600;
+        line-height: 67.20px;
+        margin-bottom: 46px;
+    }
+    
+    .srs-categories-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 27px;
+        justify-content: center;
+        align-items: center;
+        align-content: center;
+    }
+    
+    .srs-category-card {
+        padding: 18.75px 12.50px;
+        background: rgba(255, 255, 255, 0.55);
+        border-radius: 10px;
+        border: 0.75px solid rgba(99, 99, 99, 0.25);
+        display: flex;
+        align-items: center;
+        gap: 12.50px;
+        max-width: 390px;
+        flex: 1;
+        min-width: 300px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .srs-category-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .srs-category-icon {
+        width: 46.89px;
+        height: 46.89px;
+        background: #D9D9D9;
+        border-radius: 5px;
+        overflow: hidden;
+        flex-shrink: 0;
+        position: relative;
+    }
+    
+    .srs-category-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 5px;
+    }
+    
+    .srs-category-content {
+        display: flex;
+        flex-direction: column;
+        gap: 3.13px;
+        flex: 1;
+    }
+    
+    .srs-category-title {
+        color: #1B1B1B;
+        font-size: 18px;
+        font-family: Roboto, sans-serif;
+        font-weight: 600;
+        line-height: 21.60px;
+        margin: 0;
+    }
+    
+    .srs-category-subtitle {
+        color: #636363;
+        font-size: 16px;
+        font-family: Roboto, sans-serif;
+        font-weight: 400;
+        line-height: 19.20px;
+        margin: 0;
+    }
+    
+    @media (max-width: 768px) {
+        .srs-categories-title {
+            font-size: 40px;
+            line-height: 48px;
+            margin-bottom: 60px;
+        }
+        
+        .srs-categories-grid {
+            gap: 20px;
+        }
+        
+        .srs-category-card {
+            min-width: 250px;
+            padding: 15px 10px;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .srs-categories-title {
+            font-size: 32px;
+            line-height: 38px;
+            margin-bottom: 40px;
+        }
+        
+        .srs-category-card {
+            min-width: 100%;
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+</style>
+
+<section class="srs-categories-section">
+    <div class="srs-container">
+        <div class="srs-categories-wrapper">
+            {% if section.settings.title != blank %}
+                <h1 class="srs-categories-title">{{ section.settings.title }}</h1>
+            {% endif %}
+            
+            <div class="srs-categories-grid">
+                {% for block in section.blocks %}
+                    {% case block.type %}
+                        {% when 'collection_card' %}
+                            {% if block.settings.collection != blank %}
+                                {% assign collection = collections[block.settings.collection] %}
+                                <a href="{{ collection.url }}" class="srs-category-card" {{ block.shopify_attributes }}>
+                                    <div class="srs-category-icon">
+                                        {% if block.settings.custom_image != blank %}
+                                            <img src="{{ block.settings.custom_image | img_url: '47x47', crop: 'center' }}" alt="{{ collection.title }}" />
+                                        {% elsif collection.image %}
+                                            <img src="{{ collection.image | img_url: '47x47', crop: 'center' }}" alt="{{ collection.title }}" />
+                                        {% else %}
+                                            <img src="https://placehold.co/47x47" alt="{{ collection.title }}" />
+                                        {% endif %}
+                                    </div>
+                                    <div class="srs-category-content">
+                                        <h2 class="srs-category-title">{{ collection.title }}</h2>
+                                        <p class="srs-category-subtitle">
+                                            {% if block.settings.custom_subtitle != blank %}
+                                                {{ block.settings.custom_subtitle }}
+                                            {% else %}
+                                                {{ collection.products_count }} {{ collection.products_count | pluralize: 'Product', 'Products' }}
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                </a>
+                            {% endif %}
+                            
+                        {% when 'custom_card' %}
+                            <a href="{{ block.settings.link }}" class="srs-category-card" {{ block.shopify_attributes }}>
+                                <div class="srs-category-icon">
+                                    {% if block.settings.image != blank %}
+                                        <img src="{{ block.settings.image | img_url: '47x47', crop: 'center' }}" alt="{{ block.settings.title }}" />
+                                    {% else %}
+                                        <img src="https://placehold.co/47x47" alt="{{ block.settings.title }}" />
+                                    {% endif %}
+                                </div>
+                                <div class="srs-category-content">
+                                    <h2 class="srs-category-title">{{ block.settings.title }}</h2>
+                                    <p class="srs-category-subtitle">{{ block.settings.subtitle }}</p>
+                                </div>
+                            </a>
+                    {% endcase %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "SRS Categories",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Explore Our Brand"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Collection Card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Image (optional)",
+          "info": "If not set, will use collection image"
+        },
+        {
+          "type": "text",
+          "id": "custom_subtitle",
+          "label": "Custom Subtitle (optional)",
+          "info": "If not set, will show product count"
+        }
+      ]
+    },
+    {
+      "type": "custom_card",
+      "name": "Custom Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Category Title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Card Subtitle",
+          "default": "Training Modules"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SA Categories Section",
+      "blocks": [
+        {
+          "type": "custom_card",
+          "settings": {
+            "title": "Healthcare Technology",
+            "subtitle": "425 Training Modules"
+          }
+        },
+        {
+          "type": "custom_card",
+          "settings": {
+            "title": "Artificial Intelligence in Medicine",
+            "subtitle": "320 Training Modules"
+          }
+        },
+        {
+          "type": "custom_card",
+          "settings": {
+            "title": "Clinical Web Development",
+            "subtitle": "540 Training Modules"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

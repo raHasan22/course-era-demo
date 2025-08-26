@@ -1,0 +1,494 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Browse our latest products",
+            "heading_size": "h0"
+          }
+        },
+        "button": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Shop all",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "button"
+      ],
+      "disabled": true,
+      "settings": {
+        "image_overlay_opacity": 40,
+        "image_height": "large",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-3",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "collection": "all",
+        "products_to_show": 8,
+        "title": "Featured products",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-2",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 44,
+        "padding_bottom": 36
+      }
+    },
+    "srs_hero_section_EwJ8iw": {
+      "type": "srs-hero-section",
+      "blocks": {
+        "partner_logo_Ut46aC": {
+          "type": "partner_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/University_of_Illinois_at_Urbana-Champaign.png",
+            "logo_alt_text": ""
+          }
+        },
+        "partner_logo_dNALtr": {
+          "type": "partner_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/Duke_University.png",
+            "logo_alt_text": ""
+          }
+        },
+        "partner_logo_GyYbwr": {
+          "type": "partner_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/Imperial_College_London.png",
+            "logo_alt_text": ""
+          }
+        },
+        "partner_logo_WnYmTh": {
+          "type": "partner_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/University_of_Pennsylvania.png",
+            "logo_alt_text": ""
+          }
+        },
+        "partner_logo_y9kxBG": {
+          "type": "partner_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/University_of_Michigan_1.png",
+            "logo_alt_text": ""
+          }
+        },
+        "partner_logo_eKUzqN": {
+          "type": "partner_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/Google_2.png",
+            "logo_alt_text": ""
+          }
+        },
+        "partner_logo_gAxDwp": {
+          "type": "partner_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/IBM.png",
+            "logo_alt_text": ""
+          }
+        },
+        "partner_logo_qtrGVk": {
+          "type": "partner_logo",
+          "settings": {
+            "logo_image": "shopify://shop_images/Stanford_University.png",
+            "logo_alt_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "partner_logo_Ut46aC",
+        "partner_logo_dNALtr",
+        "partner_logo_GyYbwr",
+        "partner_logo_WnYmTh",
+        "partner_logo_y9kxBG",
+        "partner_logo_eKUzqN",
+        "partner_logo_gAxDwp",
+        "partner_logo_qtrGVk"
+      ],
+      "name": "SA Hero Section",
+      "settings": {
+        "background_image": "shopify://shop_images/BG_1.png",
+        "background_color": "#ffffff",
+        "background_size": "cover",
+        "background_position": "center",
+        "background_repeat": "no-repeat",
+        "section_padding_top": 160,
+        "section_padding_bottom": 270,
+        "section_padding_left": 20,
+        "section_padding_right": 20,
+        "container_max_width": 1210,
+        "content_alignment": "center",
+        "hero_title": "Learn without limits",
+        "hero_description": "Start, switch, or advance your career with more than 10,000 courses, Professional Certificates, and degrees from world-class universities and companies.",
+        "title_color": "#1b1b1b",
+        "description_color": "#636363",
+        "text_gap": 20,
+        "main_gap": 40,
+        "content_gap": 65,
+        "primary_button_text": "Join for Free",
+        "primary_button_url": "/account",
+        "primary_button_bg_color": "#7612fa",
+        "primary_button_text_color": "#ffffff",
+        "primary_button_border_radius": 10,
+        "primary_button_padding": 13,
+        "primary_button_min_width": 220,
+        "secondary_button_text": "Try Coursera for Business",
+        "secondary_button_url": "shopify://collections/all",
+        "secondary_button_bg_color": "#ffffff8c",
+        "secondary_button_text_color": "#7612fa",
+        "secondary_button_border_color": "#7612fa",
+        "secondary_button_border_radius": 10,
+        "secondary_button_padding": 13,
+        "secondary_button_min_width": 320,
+        "button_gap": 30,
+        "show_partners_section": true,
+        "partners_text": "We collaborate with 350+ leading universities and companies",
+        "partners_text_color": "#636363",
+        "partners_gap": 45,
+        "logo_gap": 60,
+        "logo_max_width": 140,
+        "logo_grayscale": 0,
+        "logo_opacity": 1,
+        "show_hover_effects": true,
+        "enable_mobile_optimization": true
+      }
+    },
+    "srs_roles_tab_JyeBCz": {
+      "type": "srs-roles-tab",
+      "name": "Gulf Roles Collection Tabs",
+      "settings": {
+        "title": "Choose your role",
+        "description": "Gain the knowledge and skills you need to advance.",
+        "explore_button_link": "shopify://collections/all",
+        "tab1_name": "Popular",
+        "tab1_collections": [
+          "technology"
+        ],
+        "tab2_name": "Software Engineering & IT",
+        "tab2_collections": [],
+        "tab3_name": "Business",
+        "tab3_collections": [],
+        "tab4_name": "Sales & Marketing",
+        "tab4_collections": [],
+        "tab5_name": "Data Science & Analytics",
+        "tab5_collections": [],
+        "tab6_name": "Healthcare",
+        "tab6_collections": [],
+        "padding_top": 130,
+        "padding_bottom": 0,
+        "title_size": 60,
+        "description_size": 18,
+        "cards_per_row": 3,
+        "card_bg_color": "rgba(0,0,0,0)",
+        "card_border_color": "#171717"
+      }
+    },
+    "srs_courses_show_zLbVtm": {
+      "type": "srs-courses-show",
+      "name": "SA Homepage Courses",
+      "settings": {
+        "gulf_courses_label": "Specializations and Professional Certificates",
+        "gulf_courses_title": "Most Popular Certificates",
+        "gulf_courses_description": "Explore our most popular programs, get job-ready for an in-demand career.",
+        "gulf_featured_courses": [
+          "basic-financial-literacy",
+          "beginning-python",
+          "content-writing",
+          "digital-marketing-fundamentals",
+          "fire-warden-training-marshal"
+        ],
+        "gulf_initial_courses": 3,
+        "gulf_show_badge": true,
+        "gulf_show_feature": true,
+        "gulf_feature_text": "Builds toward a degree",
+        "gulf_show_more_text": "Show 2 more",
+        "gulf_view_all_text": "View all",
+        "gulf_view_all_link": "#",
+        "gulf_padding_top": 100,
+        "gulf_padding_bottom": 100,
+        "gulf_certificate_icon": "shopify://shop_images/Icon_7.png",
+        "gulf_certificate_line1": "Build toward a degree",
+        "gulf_certificate_line2": "Professional Certificate"
+      }
+    },
+    "srs_categories_section_wr3wBM": {
+      "type": "srs-categories-section",
+      "blocks": {
+        "custom_card_ay8bDN": {
+          "type": "custom_card",
+          "settings": {
+            "title": "Healthcare Technology",
+            "subtitle": "425 Training Modules",
+            "image": "shopify://shop_images/Icon_8.png",
+            "link": "shopify://collections/technology"
+          }
+        },
+        "custom_card_FjCgfB": {
+          "type": "custom_card",
+          "settings": {
+            "title": "Artificial Intelligence in Medicine",
+            "subtitle": "320 Training Modules",
+            "image": "shopify://shop_images/Icon_9.png",
+            "link": "shopify://collections/development"
+          }
+        },
+        "custom_card_LFzETV": {
+          "type": "custom_card",
+          "settings": {
+            "title": "Clinical Web Development",
+            "subtitle": "540 Training Modules",
+            "image": "shopify://shop_images/Icon_10.png",
+            "link": "shopify://collections/data-science"
+          }
+        },
+        "custom_card_LzmXjY": {
+          "type": "custom_card",
+          "settings": {
+            "title": "Artificial Intelligence in Medicine",
+            "subtitle": "320 Training Modules",
+            "image": "shopify://shop_images/Icon_9.png",
+            "link": "shopify://collections/development"
+          }
+        },
+        "custom_card_kRfqTG": {
+          "type": "custom_card",
+          "settings": {
+            "title": "Clinical Web Development",
+            "subtitle": "540 Training Modules",
+            "image": "shopify://shop_images/Icon_12.png",
+            "link": "shopify://collections/computer-science"
+          }
+        },
+        "custom_card_c8aN9N": {
+          "type": "custom_card",
+          "settings": {
+            "title": "Clinical Web Development",
+            "subtitle": "540 Training Modules",
+            "image": "shopify://shop_images/Icon_11.png",
+            "link": "shopify://collections/business"
+          }
+        },
+        "custom_card_Fzh7Yw": {
+          "type": "custom_card",
+          "settings": {
+            "title": "Clinical Web Development",
+            "subtitle": "540 Training Modules",
+            "image": "shopify://shop_images/Icon_11.png",
+            "link": "shopify://collections/business"
+          }
+        },
+        "custom_card_dYY3tH": {
+          "type": "custom_card",
+          "settings": {
+            "title": "Artificial Intelligence in Medicine",
+            "subtitle": "320 Training Modules",
+            "image": "shopify://shop_images/Icon_9.png",
+            "link": "shopify://collections/development"
+          }
+        },
+        "custom_card_MHThtK": {
+          "type": "custom_card",
+          "settings": {
+            "title": "Clinical Web Development",
+            "subtitle": "540 Training Modules",
+            "image": "shopify://shop_images/Icon_12.png",
+            "link": "shopify://collections/computer-science"
+          }
+        },
+        "custom_card_XyjVhn": {
+          "type": "custom_card",
+          "settings": {
+            "title": "Healthcare Technology",
+            "subtitle": "425 Training Modules",
+            "image": "shopify://shop_images/Icon_8.png",
+            "link": "shopify://collections/technology"
+          }
+        },
+        "custom_card_3yhRtL": {
+          "type": "custom_card",
+          "settings": {
+            "title": "Clinical Web Development",
+            "subtitle": "540 Training Modules",
+            "image": "shopify://shop_images/Icon_12.png",
+            "link": "shopify://collections/computer-science"
+          }
+        },
+        "custom_card_aGyDCE": {
+          "type": "custom_card",
+          "settings": {
+            "title": "Clinical Web Development",
+            "subtitle": "540 Training Modules",
+            "image": "shopify://shop_images/Icon_10.png",
+            "link": "shopify://collections/data-science"
+          }
+        }
+      },
+      "block_order": [
+        "custom_card_ay8bDN",
+        "custom_card_FjCgfB",
+        "custom_card_LFzETV",
+        "custom_card_LzmXjY",
+        "custom_card_kRfqTG",
+        "custom_card_c8aN9N",
+        "custom_card_Fzh7Yw",
+        "custom_card_dYY3tH",
+        "custom_card_MHThtK",
+        "custom_card_XyjVhn",
+        "custom_card_3yhRtL",
+        "custom_card_aGyDCE"
+      ],
+      "name": "SA Categories Section",
+      "settings": {
+        "title": "Explore Our Brand"
+      }
+    },
+    "srs_three_image_section_NVFWtC": {
+      "type": "srs-three-image-section",
+      "blocks": {
+        "image_tnFWja": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_1000004172.png",
+            "alt_text": "Section image",
+            "placeholder_size": "280x280"
+          }
+        },
+        "image_azkd4g": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_1000004174.png",
+            "alt_text": "Section image",
+            "placeholder_size": "280x280"
+          }
+        },
+        "image_TqqEUG": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_1000004173.png",
+            "alt_text": "Section image",
+            "placeholder_size": "280x280"
+          }
+        }
+      },
+      "block_order": [
+        "image_tnFWja",
+        "image_azkd4g",
+        "image_TqqEUG"
+      ],
+      "name": "SA Three Image Section",
+      "settings": {
+        "heading": "Learner outcomes on elearning Academy",
+        "description": "77% of learners report career benefits, such as new skills, increased pay, and new job opportunities.",
+        "report_link_text": "2023 Health Care College Learners Outcome Report",
+        "report_link_url": "#",
+        "cta_button_text": "Join For Free",
+        "cta_button_url": "#",
+        "section_padding": 80,
+        "banner_padding": 100,
+        "background_gradient": "linear-gradient(355deg, #5037E7 12%, #EB00FF 100%)",
+        "heading_color": "#ffffff",
+        "description_color": "#eaecf0",
+        "link_color": "#eaecf0",
+        "link_hover_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#7612fa",
+        "button_border_color": "#7612fa",
+        "button_hover_background": "#f8f9fa",
+        "button_hover_shadow": "#7612fa4d",
+        "heading_font": "Roboto",
+        "body_font": "Roboto",
+        "heading_weight": "700",
+        "body_weight": "400"
+      }
+    },
+    "srs_cta_section_FgrP6V": {
+      "type": "srs-cta-section",
+      "name": "SA CTA Section",
+      "settings": {
+        "layout_direction": "row",
+        "text_alignment": "left",
+        "section_padding": 80,
+        "background_color": "#ffffff",
+        "show_image": true,
+        "image": "shopify://shop_images/Group_1000004184.png",
+        "image_alt_text": "",
+        "image_max_width": 600,
+        "image_border_radius": 10,
+        "image_position": "1",
+        "heading": "Advance your goals with eLearning academy",
+        "heading_size": 56,
+        "heading_weight": 700,
+        "heading_color": "#1B1B1B",
+        "description": "Join now to receive personalized recommendations from the full Coursera catalog.",
+        "description_size": 22,
+        "description_weight": 400,
+        "description_color": "#6C6C6C",
+        "text_spacing": 15,
+        "text_position": "2",
+        "button_text": "Join For Free",
+        "button_link": "shopify://collections/all",
+        "button_new_tab": false,
+        "button_background": "linear-gradient(129deg, #40DDFF 0%, #7612FA 25%, #FA12E3 100%)",
+        "button_text_color": "#ffffff",
+        "button_text_size": 20,
+        "button_text_weight": 400,
+        "button_padding": 12,
+        "button_max_width": 250,
+        "button_border_radius": 10
+      }
+    }
+  },
+  "order": [
+    "image_banner",
+    "featured_collection",
+    "srs_hero_section_EwJ8iw",
+    "srs_roles_tab_JyeBCz",
+    "srs_courses_show_zLbVtm",
+    "srs_categories_section_wr3wBM",
+    "srs_three_image_section_NVFWtC",
+    "srs_cta_section_FgrP6V"
+  ]
+}

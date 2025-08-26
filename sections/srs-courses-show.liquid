@@ -1,0 +1,643 @@
+{% schema %}
+{
+  "name": "Gulf Homepage Courses",
+  "settings": [
+    {
+      "type": "text",
+      "id": "gulf_courses_label",
+      "label": "Section Label",
+      "default": "Courses and Professional Certificates"
+    },
+    {
+      "type": "text",
+      "id": "gulf_courses_title",
+      "label": "Section Title",
+      "default": "New on GulfAcademy"
+    },
+    {
+      "type": "textarea",
+      "id": "gulf_courses_description",
+      "label": "Section Description",
+      "default": "Explore our newest programs, focused on delivering in-demand skills."
+    },
+    {
+      "type": "product_list",
+      "id": "gulf_featured_courses",
+      "label": "Select Courses",
+      "limit": 12
+    },
+    {
+      "type": "range",
+      "id": "gulf_initial_courses",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "label": "Initial Courses to Show",
+      "default": 4,
+      "info": "Number of courses to display initially before the 'Show More' button"
+    },
+    {
+      "type": "checkbox",
+      "id": "gulf_show_badge",
+      "label": "Show Badge Text",
+      "default": true,
+      "info": "Toggle to show/hide the badge with tags"
+    },
+    {
+      "type": "checkbox",
+      "id": "gulf_show_feature",
+      "label": "Show Course Feature",
+      "default": true,
+      "info": "Toggle to show/hide the course feature text"
+    },
+    {
+      "type": "text",
+      "id": "gulf_feature_text",
+      "label": "Course Feature Text",
+      "default": "Builds toward a degree",
+      "info": "The text displayed as the course feature"
+    },
+    {
+      "type": "text",
+      "id": "gulf_show_more_text",
+      "label": "Show More Button Text",
+      "default": "Show 8 more"
+    },
+    {
+      "type": "text",
+      "id": "gulf_view_all_text",
+      "label": "View All Button Text",
+      "default": "View all"
+    },
+    {
+      "type": "url",
+      "id": "gulf_view_all_link",
+      "label": "View All Link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing Settings"
+    },
+    {
+      "type": "range",
+      "id": "gulf_padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Section Top Padding",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "gulf_padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Section Bottom Padding",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Certificate Badge Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "gulf_certificate_icon",
+      "label": "Certificate Icon",
+      "info": "Icon to display in the certificate badge"
+    },
+    {
+      "type": "text",
+      "id": "gulf_certificate_line1",
+      "label": "Certificate Line 1",
+      "default": "Build toward a degree",
+      "info": "First line of text in the certificate badge"
+    },
+    {
+      "type": "text",
+      "id": "gulf_certificate_line2",
+      "label": "Certificate Line 2",
+      "default": "Professional Certificate",
+      "info": "Second line of text in the certificate badge"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SA Homepage Courses",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  #gulf-courses-{{ section.id }} {
+    padding: {{ section.settings.gulf_padding_top }}px 20px {{ section.settings.gulf_padding_bottom }}px;
+  }
+    #gulf-courses-{{ section.id }} * {
+    margin: 0;
+    }
+  #gulf-courses-{{ section.id }} .new-courses-section {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 1340px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 991px) {
+    #gulf-courses-{{ section.id }} .new-courses-section {
+      max-width: 100%;
+      {% comment %} padding: 100px 20px; {% endcomment %}
+    }
+  }
+
+  #gulf-courses-{{ section.id }} .section-header {
+    align-self: center;
+    display: flex;
+    max-width:872px;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    color: #171717;
+    text-align: center;
+  }
+
+  #gulf-courses-{{ section.id }} .section-label {
+    color: #7612FA;
+    font-family: Roboto, -apple-system, Roboto, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 2;
+    text-transform: capitalise;
+  }
+
+  #gulf-courses-{{ section.id }} .section-title {
+    color: #171717;
+    font-family: 'Roboto', -apple-system, Roboto, Helvetica, sans-serif;
+    font-size: 54px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.87px;
+    margin: 8px 0 0;
+  }
+
+  @media (max-width: 991px) {
+    #gulf-courses-{{ section.id }} .section-title {
+      max-width: 100%;
+      font-size: 40px;
+    }
+  }
+
+  #gulf-courses-{{ section.id }} .section-description {
+    align-self: center;
+    color: #636363;
+    font-family: Roboto, -apple-system, Roboto, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 2;
+    margin-top: 16px;
+    width: 100%;
+  }
+
+  #gulf-courses-{{ section.id }} .new-courses-grid {
+    display: grid;
+    align-items: stretch;
+    gap: 16px;
+    justify-content: flex-start;
+    margin-top: 40px;
+  grid-template-columns: repeat({{section.settings.gulf_initial_courses}}, 1fr)
+  }
+
+  #gulf-courses-{{ section.id }} .new-course-card {
+    display: flex;
+    border-radius: 20px;
+    flex-direction: column;
+    overflow: hidden;
+    width: 100%;
+    text-decoration: none;
+    color: #1B1B1B;
+    box-shadow: 0px 5.09px 10.18px 0px #3F68460D;
+    box-shadow: 0px 2.55px 5.09px 0px #3F684614;
+    padding: 12px;
+  }
+
+  #gulf-courses-{{ section.id }} .course-image-wrapper {
+    background-color: #d2c7c7;
+    width: 100%;
+    overflow: hidden;
+    font-size: 12px;
+    color: #171717;
+    font-weight: 400;
+    line-height: 1;
+    position: relative;
+    height: 156px;
+    border-radius: 10.18px;
+    overflow: hidden;
+  }
+ {% if section.settings.gulf_initial_courses == 3 %}
+ #gulf-courses-{{ section.id }} .course-image-wrapper {
+    height: 213.3850860595703px;
+}
+ {% endif %}
+
+
+  #gulf-courses-{{ section.id }} .course-badge-ai {
+    position: absolute;
+    right: 31px;
+    top: 16px;
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    background-color: #fff;
+    padding: 1px 11px;
+    gap: 4px;
+  }
+  #gulf-courses-{{ section.id }} .new-courses-grid .course-image-wrapper > img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #gulf-courses-{{ section.id }} .badge-icon {
+    aspect-ratio: 1;
+    object-fit: contain;
+    object-position: center;
+    width: 16px;
+    flex-shrink: 0;
+  }
+
+  #gulf-courses-{{ section.id }} .badge-text {
+    font-family: Roboto;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 14px;
+    letter-spacing: 0%;
+  }
+
+  #gulf-courses-{{ section.id }} .course-details {
+    align-self: center;
+    display: flex;
+    width: 100%;
+    {% comment %} max-width: 100%; {% endcomment %}
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    padding-top: 24px;
+  }
+
+  #gulf-courses-{{ section.id }} .course-feature {
+    font-family: Roboto;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0%;
+    color: var(--primary-green-600);
+    margin: 16px 0;
+  }
+
+  #gulf-courses-{{ section.id }} .certificate-badge {
+    color: #3a3a3a;
+    align-self: flex-start;
+    border-radius: 30px;
+    border: 1px solid #dcdcdc;
+    padding: 2px 8px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 2;
+    background-color: #f6f0e7;
+  }
+
+  #gulf-courses-{{ section.id }} .course-actions {
+    display: flex;
+    margin-top: 40px;
+    align-items: center;
+    gap: 24px;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 2;
+    justify-content: center;
+  }
+
+  #gulf-courses-{{ section.id }} .btn-primary {
+    line-height: 32px;
+  }
+
+  #gulf-courses-{{ section.id }} .arrow-right {
+    width: 24px;
+    height: 24px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z'/%3E%3C/svg%3E");
+  }
+
+  #gulf-courses-{{ section.id }} .hidden-courses {
+    display: none !important;
+  }
+  #gulf-courses-{{ section.id }} .provider-info{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+     margin-bottom: 8px;
+  }
+  #gulf-courses-{{ section.id }} .provider-info .provider-name{
+    font-family: Roboto;
+font-weight: 700;
+font-style: Bold;
+font-size: 18px;
+line-height: 120%;
+color: #636363;
+    }
+    #gulf-courses-{{ section.id }} .course-title{
+      font-family: Roboto;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 26px;
+    letter-spacing: 0%;
+    color: var(--neutral-800);
+      overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+      height: 30px;
+      margin-bottom: 16px;
+    }
+    #gulf-courses-{{ section.id }} .course_description{
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 24px;
+color: #636363;
+margin-bottom: 29px;
+height:70px;
+overflow: hidden
+    }
+    @media (max-width: 1035px){
+      #gulf-courses-{{ section.id }} .new-courses-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    }
+    @media (max-width:571px){
+        #gulf-courses-{{ section.id }} .new-courses-grid {
+      grid-template-columns: repeat(1, 1fr);
+    }
+    }
+    #gulf-courses-{{ section.id }} a.new-course-card  .course-badge-degree{
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+    #gulf-courses-{{ section.id }} a.new-course-card  .course-badge-degree .certificate-name{
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-family: Roboto;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 120%;
+    }
+    #gulf-courses-{{ section.id }} a.new-course-card  .course-badge-degree .certificate-name span:last-child{
+        font-family: Roboto;
+    font-weight: 400;
+    font-size: 14.27px;
+    line-height: 120%;
+    
+    }
+</style>
+
+<section class="gulf-courses-section" id="gulf-courses-{{ section.id }}">
+  <div class="new-courses-section">
+    <header class="section-header">
+      <div class="header-content">
+        <span class="section-label">{{ section.settings.gulf_courses_label }}</span>
+        <h2 class="section-title">{{ section.settings.gulf_courses_title }}</h2>
+      </div>
+      <p class="section-description">
+        {{ section.settings.gulf_courses_description }}
+      </p>
+    </header>
+
+    <div class="new-courses-grid">
+      {% for product in section.settings.gulf_featured_courses limit: section.settings.gulf_initial_courses %}
+        <a href="{{ product.url }}" class="new-course-card">
+          <div class="course-image-wrapper">
+            {% if product.featured_image %}
+              <img
+                src="{{ product.featured_image | img_url: 'master' }}"
+                alt="{{ product.title }}"
+                class="course-image"
+                width="auto"
+                height="auto"
+              >
+            {% else %}
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets/TEMP/b129c611774374cc30328e0b56296b05e105915a?placeholderIfAbsent=true&apiKey=326d7cf3bd1d4f02b7f26262f6d93150"
+                alt="Course thumbnail"
+                class="course-image"
+                width="auto"
+                height="auto"
+              >
+            {% endif %}
+
+            {% if section.settings.gulf_show_badge and product.tags.size > 0 %}
+              <div class="course-badge-ai">
+                <svg width="22" height="21" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.1689 3.86831C16.1472 3.81633 16.1107 3.77191 16.0638 3.74067C16.017 3.70942 15.9619 3.69275 15.9056 3.69275C15.8493 3.69275 15.7943 3.70942 15.7474 3.74067C15.7006 3.77191 15.664 3.81633 15.6424 3.86831L15.232 4.87344C15.1844 4.99023 15.1139 5.09633 15.0247 5.18552C14.9355 5.27471 14.8294 5.34518 14.7126 5.3928L13.7065 5.80422C13.6545 5.82586 13.6101 5.86241 13.5788 5.90926C13.5476 5.95611 13.5309 6.01116 13.5309 6.06747C13.5309 6.12378 13.5476 6.17883 13.5788 6.22568C13.6101 6.27253 13.6545 6.30908 13.7065 6.33071L14.7126 6.74111C14.8294 6.78874 14.9355 6.85921 15.0247 6.9484C15.1139 7.03759 15.1844 7.14369 15.232 7.26048L15.6424 8.26662C15.664 8.31861 15.7006 8.36302 15.7474 8.39427C15.7943 8.42551 15.8493 8.44219 15.9056 8.44219C15.9619 8.44219 16.017 8.42551 16.0638 8.39427C16.1107 8.36302 16.1472 8.31861 16.1689 8.26662L16.5793 7.26048C16.627 7.14372 16.6974 7.03764 16.7866 6.94846C16.8758 6.85928 16.9819 6.78879 17.0986 6.74111L18.1048 6.33071C18.1568 6.30908 18.2012 6.27253 18.2324 6.22568C18.2637 6.17883 18.2803 6.12378 18.2803 6.06747C18.2803 6.01116 18.2637 5.95611 18.2324 5.90926C18.2012 5.86241 18.1568 5.82586 18.1048 5.80422L17.0986 5.3928C16.9819 5.34513 16.8758 5.27464 16.7866 5.18546C16.6974 5.09628 16.627 4.9902 16.5793 4.87344L16.1689 3.86831ZM10.8011 5.57C10.7655 5.48268 10.7047 5.40795 10.6264 5.35534C10.5481 5.30273 10.456 5.27464 10.3617 5.27464C10.2674 5.27464 10.1752 5.30273 10.0969 5.35534C10.0187 5.40795 9.95785 5.48268 9.92224 5.57L9.05154 7.70347C8.81303 8.28788 8.46033 8.81885 8.01408 9.26527C7.56783 9.71169 7.03701 10.0646 6.45268 10.3033L4.32023 11.173C4.23291 11.2086 4.15818 11.2695 4.10557 11.3477C4.05297 11.426 4.02487 11.5181 4.02487 11.6125C4.02487 11.7068 4.05297 11.7989 4.10557 11.8772C4.15818 11.9554 4.23291 12.0163 4.32023 12.0519L6.45268 12.9226C7.03691 13.1612 7.56768 13.514 8.01392 13.9602C8.46017 14.4064 8.81292 14.9372 9.05154 15.5214L9.92224 17.6539C9.95785 17.7412 10.0187 17.8159 10.0969 17.8685C10.1752 17.9211 10.2674 17.9492 10.3617 17.9492C10.456 17.9492 10.5481 17.9211 10.6264 17.8685C10.7047 17.8159 10.7655 17.7412 10.8011 17.6539L11.6708 15.5214C11.9095 14.9371 12.2624 14.4063 12.7088 13.96C13.1553 13.5138 13.6862 13.1611 14.2707 12.9226L16.4031 12.0519C16.4904 12.0163 16.5652 11.9554 16.6178 11.8772C16.6704 11.7989 16.6985 11.7068 16.6985 11.6125C16.6985 11.5181 16.6704 11.426 16.6178 11.3477C16.5652 11.2695 16.4904 11.2086 16.4031 11.173L14.2707 10.3033C13.6861 10.0647 13.1551 9.71186 12.7087 9.26543C12.2623 8.819 11.9094 8.28798 11.6708 7.70347L10.8011 5.57102V5.57Z" fill="#1B1B1B"/>
+</svg>
+
+
+                <span class="badge-text">{{ product.tags | join: ', ' }}</span>
+              </div>
+            {% endif %}
+          </div>
+          <div class="course-details">
+            <div class="course-header">
+              <div class="provider-info">
+                {% if product.metafields.custom.provider_img %}
+                  <img
+                    src="{{ product.metafields.custom.provider_img | img_url: '100x' }}"
+                    alt="{{ product.metafields.custom.provider_name }}"
+                    class="provider-logo"
+                    width="auto"
+                    height="auto"
+                  >
+                {% endif %}
+                {% if product.metafields.custom.provider_name %}
+                <span class="provider-name">
+                  {{ product.metafields.custom.provider_name | default: 'Provider' }}
+                </span>
+                {% endif %}
+              </div>
+              <h3 class="course-title">{{ product.title }}</h3>
+                            <div class="course_description">
+{{ product.description | truncate: 100 }}
+              </div>
+            </div>
+
+            {% if product.metafields.custom.certificate_badge_type %}
+              <span class="certificate-badge">{{ product.metafields.custom.certificate_badge_type }}</span>
+            {% endif %}
+
+            <div class="course-badge-degree">
+                <div class="course-badge-degree-icon">
+                    {% if section.settings.gulf_certificate_icon %}
+                        <img src="{{ section.settings.gulf_certificate_icon | img_url: '38x38' }}"
+                            alt="certificate icon" class="provider-logo">
+                    {% else %}
+                        <img src="https://placehold.co/38x38"
+                            alt="certificate icon" class="provider-logo">
+                    {% endif %}
+                </div>
+                <div class="certificate-name">
+                    <span>{{ section.settings.gulf_certificate_line1 | default: 'Build toward a degree' }}</span>
+                    <span>{{ section.settings.gulf_certificate_line2 | default: 'Professional Certificate' }}</span>
+                </div>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+
+      {% for product in section.settings.gulf_featured_courses offset: section.settings.gulf_initial_courses %}
+        <a href="{{ product.url }}" class="new-course-card hidden-courses" data-hidden-course>
+          <div class="course-image-wrapper">
+            {% if product.featured_image %}
+              <img
+                src="{{ product.featured_image | img_url: 'master' }}"
+                alt="{{ product.title }}"
+                class="course-image"
+                width="auto"
+                height="auto"
+              >
+            {% else %}
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets/TEMP/b129c611774374cc30328e0b56296b05e105915a?placeholderIfAbsent=true&apiKey=326d7cf3bd1d4f02b7f26262f6d93150"
+                alt="Course thumbnail"
+                class="course-image"
+                width="auto"
+                height="auto"
+              >
+            {% endif %}
+
+            {% if section.settings.gulf_show_badge and product.tags.size > 0 %}
+              <div class="course-badge-ai">
+                <svg
+                  class="badge-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M6.66667 4.66667L6.32267 5.596C5.872 6.81467 5.64667 7.424 5.202 7.86867C4.75733 8.31333 4.148 8.53867 2.92933 8.98933L2 9.33333L2.92933 9.67733C4.148 10.128 4.75733 10.354 5.202 10.798C5.64667 11.242 5.872 11.852 6.32267 13.0707L6.66667 14L7.01067 13.0707C7.46133 11.852 7.68733 11.2427 8.13133 10.798C8.57533 10.3533 9.18533 10.128 10.404 9.67733L11.3333 9.33333L10.404 8.98933C9.18533 8.53867 8.576 8.31333 8.13133 7.86867C7.68667 7.424 7.46133 6.81467 7.01067 5.596L6.66667 4.66667ZM12 2L11.8527 2.398C11.6593 2.92067 11.5627 3.182 11.3727 3.372C11.182 3.56267 10.9207 3.65933 10.398 3.852L10 4L10.3987 4.14733C10.9207 4.34067 11.182 4.43733 11.372 4.62733C11.5627 4.818 11.6593 5.07933 11.852 5.602L12 6L12.1473 5.602C12.3407 5.07933 12.4373 4.818 12.6273 4.628C12.818 4.43733 13.0793 4.34067 13.602 4.148L14 4L13.6013 3.85267C13.0793 3.65933 12.818 3.56267 12.628 3.37267C12.4373 3.182 12.3407 2.92067 12.148 2.398L12 2Z" stroke="#171717" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+
+                <span class="badge-text">{{ product.tags | join: ', ' }}</span>
+              </div>
+            {% endif %}
+          </div>
+          <div class="course-details">
+            <div class="course-header">
+              <div class="provider-info">
+                {% if product.metafields.custom.provider_img %}
+                  <img
+                    src="{{ product.metafields.custom.provider_img | img_url: '100x' }}"
+                    alt="{{ product.metafields.custom.provider_name }}"
+                    class="provider-logo"
+                    width="auto"
+                    height="auto"
+                  >
+                {% endif %}
+                <span class="provider-name">
+                  {{ product.metafields.custom.provider_name | default: 'Provider' }}
+                </span>
+              </div>
+              <h3 class="course-title">{{ product.title }}</h3>
+              <div class="course_description">
+{{ product.description }}
+              </div>
+            </div>
+
+            <div class="course-badge-degree">
+                <div class="course-badge-degree-icon">
+                    {% if section.settings.gulf_certificate_icon %}
+                        <img src="{{ section.settings.gulf_certificate_icon | img_url: '38x38' }}"
+                            alt="certificate icon" class="provider-logo">
+                    {% else %}
+                        <img src="https://placehold.co/38x38"
+                            alt="certificate icon" class="provider-logo">
+                    {% endif %}
+                </div>
+                <div class="certificate-name">
+                    <span>{{ section.settings.gulf_certificate_line1 | default: 'Build toward a degree' }}</span>
+                    <span>{{ section.settings.gulf_certificate_line2 | default: 'Professional Certificate' }}</span>
+                </div>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="course-actions">
+      <button class="btn-primary show-more-courses" data-section-id="{{ section.id }}">
+        {{ section.settings.gulf_show_more_text }}
+      </button>
+
+      {% if section.settings.gulf_view_all_link %}
+        <a href="{{ section.settings.gulf_view_all_link }}" class="btn-secondary">
+          {{ section.settings.gulf_view_all_text }}
+          <span class="arrow-right"></span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Get all show more buttons across all sections
+    const showMoreButtons = document.querySelectorAll('.show-more-courses');
+
+    // Set up each button independently
+    showMoreButtons.forEach(function (showMoreButton) {
+      // Find the parent section element to scope our selectors
+      const sectionId = showMoreButton.getAttribute('data-section-id');
+      const sectionElement = showMoreButton.closest('.gulf-courses-section');
+
+      // Find hidden courses only within this section
+      const hiddenCourses = sectionElement.querySelectorAll('[data-hidden-course]');
+      const originalButtonText = showMoreButton.textContent.trim();
+      let isExpanded = false;
+
+      if (hiddenCourses.length > 0) {
+        showMoreButton.addEventListener('click', function () {
+          if (!isExpanded) {
+            // Show the hidden courses in this section
+            hiddenCourses.forEach(function (course) {
+              course.classList.remove('hidden-courses');
+              course.style.display = 'flex';
+            });
+
+            // Change button text to "Show Less"
+            showMoreButton.textContent = 'Show Less';
+            isExpanded = true;
+          } else {
+            // Hide the courses again
+            hiddenCourses.forEach(function (course) {
+              course.classList.add('hidden-courses');
+              course.style.display = 'none';
+            });
+
+            // Change button text back to original
+            showMoreButton.textContent = originalButtonText;
+            isExpanded = false;
+          }
+        });
+      } else {
+        // If no hidden courses, hide the button
+        showMoreButton.style.display = 'none';
+      }
+    });
+  });
+</script>

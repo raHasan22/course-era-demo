@@ -1,0 +1,726 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+{% style %}
+  .nxt-allCourses__area {
+      background-color: {{ section.settings.background_color }};
+      padding-top: {{ section.settings.padding_top | times: 0.6 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.6 | round: 0 }}px;
+      padding-left: 15px;
+      padding-right: 15px;
+      position: relative;
+    }
+      @media (min-width: 768px) {
+        .nxt-allCourses__area {
+          padding-top: {{ section.settings.padding_top }}px;
+          padding-bottom: {{ section.settings.padding_bottom }}px;
+        }
+      }
+
+      .nxt-allCourses__area::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 471px;
+          background: url('{{ section.settings.background_image | image_url: width: 1300 }}');
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+      }
+
+      .nxt-container {
+          max-width: 1300px;
+          width: 100%;
+          margin: 0 auto;
+      }
+
+      .nxt-collection__swiper {
+          margin-top: {{ section.settings.section_margin_top }}px;
+      }
+
+      .nxt-allCourses__heading {
+          text-align: center;
+          max-width: 646px;
+          width: 100%;
+          margin: 0 auto;
+      }
+
+      .nxt-allCourses__heading h2 {
+          font-family: "Roboto", sans-serif;
+          font-weight: 600;
+          font-size: 56px;
+          line-height: 92px;
+          letter-spacing: normal;
+          color: #1B1B1B;
+          margin: 0;
+      }
+
+      .nxt-allCourses__heading p {
+          font-family: "Roboto", sans-serif;
+          font-weight: 400;
+          font-size: 20px;
+          line-height: 32px;
+          letter-spacing: normal;
+          color: #636363;
+          margin: 10px 0 0;
+      }
+
+      .nxt-collection_grid {
+          display: grid;
+          grid-template-columns: repeat({{ section.settings.grid_columns }}, 1fr);
+          gap: {{ section.settings.grid_gap }}px;
+          max-width: 1148px;
+          width: 100%;
+          margin: 0 auto;
+          min-height: 364px;
+      }
+
+      .big-nxt-collection_card {
+          grid-row: span 2;
+      }
+
+      .nxt-collection_card {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          border-radius: {{ section.settings.card_border_radius }}px;
+          min-height: {{ section.settings.card_min_height }}px;
+          padding: {{ section.settings.card_padding }}px;
+          background-image: url('https://placehold.co/368x170');
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          text-decoration: none;
+          transition: all 0.3s ease-in-out;
+          overflow: hidden;
+          position: relative;
+      }
+
+      .nxt-collection_card::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.5);
+          z-index: 1;
+          opacity: 0;
+          visibility: hidden;
+          transition: all 0.3s ease-in-out;
+      }
+      .nxt-collection_card:hover::before {
+          opacity: 1;
+          visibility: visible;
+      }
+      .nxt-collection_card h2 {
+          font-family: "Roboto", sans-serif;
+          font-weight: {{ section.settings.card_title_weight }};
+          font-size: {{ section.settings.card_title_size }}px;
+          line-height: {{ section.settings.card_title_size }}px;
+          letter-spacing: normal;
+          color: white;
+          margin: 0;
+          transition: all 0.3s ease;
+          position: relative;
+          z-index: 2;
+      }
+
+      /* Navigation buttons */
+      .swiper-button-next::after,
+      .swiper-button-prev::after {
+          display: none;
+      }
+
+      .nxt-collection__nav {
+          box-shadow: 0px 16px 48px 0px #0000002D;
+          background: {{ section.settings.nav_button_bg }};
+          border: 1px solid {{ section.settings.nav_button_bg }};
+          width: {{ section.settings.nav_button_size }}px;
+          height: {{ section.settings.nav_button_size }}px;
+          border-radius: 500px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+      }
+
+      .nxt-collection__nav:hover {
+          border-color: {{ section.settings.nav_button_color }};
+          background: transparent;
+      }
+
+      .nxt-collection__nav svg {
+          width: {{ section.settings.nav_button_size | times: 0.48 | round: 0 }}px;
+          height: {{ section.settings.nav_button_size | times: 0.48 | round: 0 }}px;
+      }
+
+
+
+      @media (max-width: 1024px) {
+          .nxt-collection__swiper {
+              margin-top: {{ section.settings.section_margin_top | times: 0.67 | round: 0 }}px;
+          }
+
+          .nxt-allCourses__heading h2 {
+              font-size: 40px;
+              line-height: 50px;
+          }
+
+          .nxt-allCourses__heading p {
+              font-size: 18px;
+              line-height: 28px;
+          }
+
+          .nxt-collection_card {
+              min-height: {{ section.settings.card_min_height | times: 0.71 | round: 0 }}px;
+          }
+
+          .nxt-collection_card h2 {
+              font-size: {{ section.settings.card_title_size | times: 0.67 | round: 0 }}px;
+              line-height: {{ section.settings.card_title_size | times: 0.67 | round: 0 }}px;
+          }
+
+          .nxt-collection_grid {
+              gap: {{ section.settings.grid_gap | times: 0.67 | round: 0 }}px;
+              grid-template-columns: repeat({{ section.settings.grid_columns_tablet }}, 1fr);
+          }
+
+          .nxt-collection__nav {
+              width: {{ section.settings.nav_button_size | times: 0.8 | round: 0 }}px;
+              height: {{ section.settings.nav_button_size | times: 0.8 | round: 0 }}px;
+          }
+
+          .nxt-collection__nav svg {
+              width: {{ section.settings.nav_button_size | times: 0.36 | round: 0 }}px;
+              height: {{ section.settings.nav_button_size | times: 0.36 | round: 0 }}px;
+          }
+      }
+
+      @media (max-width: 767px) {
+        .nxt-collection_grid {
+              gap: {{ section.settings.grid_gap | times: 0.42 | round: 0 }}px;
+              grid-template-columns: repeat(2, 1fr);
+          }
+      }
+      @media (max-width: 576px) {
+          .nxt-collection__swiper {
+              margin-top: {{ section.settings.section_margin_top | times: 0.4 | round: 0 }}px;
+          }
+
+          .nxt-allCourses__heading h2 {
+              font-size: 28px;
+              line-height: 36px;
+          }
+
+          .nxt-allCourses__heading p {
+              font-size: 14px;
+              line-height: 20px;
+          }
+
+          .nxt-collection_card {
+              min-height: {{ section.settings.card_min_height | times: 0.59 | round: 0 }}px;
+          }
+
+          .nxt-collection_card h2 {
+              font-size: {{ section.settings.card_title_size | times: 0.5 | round: 0 }}px;
+              line-height: {{ section.settings.card_title_size | times: 0.56 | round: 0 }}px;
+          }
+
+
+
+          .nxt-collection__nav {
+              width: {{ section.settings.nav_button_size | times: 0.6 | round: 0 }}px;
+              height: {{ section.settings.nav_button_size | times: 0.6 | round: 0 }}px;
+          }
+
+          .nxt-collection__nav svg {
+              width: {{ section.settings.nav_button_size | times: 0.28 | round: 0 }}px;
+              height: {{ section.settings.nav_button_size | times: 0.28 | round: 0 }}px;
+          }
+      }
+
+      {% if section.settings.grid_columns_mobile == '1' %}
+      /* Desktop/Mobile Swiper Visibility */
+      .nxt-desktop-swiper {
+          display: block;
+      }
+
+      .nxt-mobile-swiper {
+          display: none;
+      }
+
+      @media (max-width: 576px) {
+        .nxt-desktop-swiper {
+              display: none;
+          }
+
+          .nxt-mobile-swiper {
+              display: block;
+          }
+      }
+      {% endif %}
+{% endstyle %}
+
+<div
+  class="nxt-container {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+>
+  <div class="nxt-allCourses__heading">
+    {% if section.settings.title != blank %}
+      <h2>{{ section.settings.title }}</h2>
+    {% endif %}
+    {% if section.settings.sub_title != blank %}
+      <p>
+        {{ section.settings.sub_title }}
+      </p>
+    {% endif %}
+  </div>
+
+  {% if section.blocks.size > 0 %}
+    <!-- Desktop Swiper -->
+    <div class="swiper nxt-collection__swiper nxt-desktop-swiper">
+      <div class="swiper-wrapper">
+        {% assign current_slide = 0 %}
+        {% assign cards_in_slide = 0 %}
+        {% assign big_card_in_slide = false %}
+        {% assign slide_started = false %}
+
+        {% comment %} Calculate max cards based on grid columns {% endcomment %}
+        {% assign grid_columns = section.settings.grid_columns | plus: 0 %}
+        {% assign max_cards_per_slide = grid_columns | times: 2 %}
+
+        {% for block in section.blocks %}
+          {% if block.type == 'collection_card' and block.settings.collection != blank %}
+            {% assign collection = block.settings.collection %}
+
+            {% comment %} Check if this card should be highlighted based on position {% endcomment %}
+            {% assign should_highlight = false %}
+            {% if block.settings.big_card %}
+              {% if cards_in_slide == 0 or cards_in_slide == 2 %}
+                {% assign should_highlight = true %}
+              {% endif %}
+            {% endif %}
+
+            {% comment %} Start new slide if needed {% endcomment %}
+            {% if cards_in_slide == 0 %}
+              {% if slide_started %}
+                </div>
+                </div>
+              {% endif %}
+              <div class="swiper-slide">
+                <div class="nxt-collection_grid">
+                  {% assign slide_started = true %}
+                  {% assign big_card_in_slide = false %}
+                  {% comment %} Reset max cards for new slide based on grid columns {% endcomment %}
+                  {% assign max_cards_per_slide = grid_columns | times: 2 %}
+            {% endif %}
+
+            {% comment %} Adjust max cards if we're about to add a highlighted card {% endcomment %}
+            {% if should_highlight and big_card_in_slide == false %}
+              {% assign max_cards_per_slide = max_cards_per_slide | minus: 1 %}
+            {% endif %}
+
+            {% comment %} Also check if any previous card in this slide was highlighted {% endcomment %}
+            {% if big_card_in_slide %}
+              {% assign max_cards_per_slide = grid_columns | times: 2 | minus: 1 %}
+            {% endif %}
+
+            {% assign card_class = 'nxt-collection_card' %}
+            {% if should_highlight and big_card_in_slide == false %}
+              {% assign card_class = card_class | append: ' big-nxt-collection_card' %}
+              {% assign big_card_in_slide = true %}
+            {% endif %}
+
+            <a
+              href="{{ collection.url }}"
+              class="{{ card_class }}"
+              style="{% if block.settings.background_image %}background-image: url('{{ block.settings.background_image | image_url: width: 368 }}');{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              <h2>{{ collection.title }}</h2>
+            </a>
+
+            {% assign cards_in_slide = cards_in_slide | plus: 1 %}
+
+            {% comment %} Check if we need to start a new slide {% endcomment %}
+            {% if cards_in_slide >= max_cards_per_slide or forloop.last %}
+              {% assign current_slide = current_slide | plus: 1 %}
+              {% assign cards_in_slide = 0 %}
+              {% assign big_card_in_slide = false %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+
+        {% comment %} Close the last slide if any slides were created {% endcomment %}
+        {% if slide_started %}
+          </div>
+          </div>
+        {% endif %}
+      </div>
+
+      {% if section.settings.show_navigation %}
+        <!-- Desktop Navigation -->
+        <div class="swiper-button-next nxt-collection__nav nxt-desktop-swiper-next">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 18L15 12L9 6" stroke="{{ section.settings.nav_button_color }}" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="swiper-button-prev nxt-collection__nav nxt-desktop-swiper-prev">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 6L9 12L15 18" stroke="{{ section.settings.nav_button_color }}" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+          </svg>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Mobile Swiper -->
+    {% if section.settings.grid_columns_mobile == '1' %}
+      <div class="swiper nxt-collection__swiper nxt-mobile-swiper">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            {% if block.type == 'collection_card' and block.settings.collection != blank %}
+              {% assign collection = block.settings.collection %}
+              <div class="swiper-slide">
+                <a
+                  href="{{ collection.url }}"
+                  class="nxt-collection_card"
+                  style="{% if block.settings.background_image %}background-image: url('{{ block.settings.background_image | image_url: width: 368 }}');{% endif %}"
+                  {{ block.shopify_attributes }}
+                >
+                  <h2>{{ collection.title }}</h2>
+                </a>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  // Desktop Swiper
+  var desktopSwiper = new Swiper('.nxt-desktop-swiper', {
+    slidesPerView: 'auto',
+    navigation: {
+      nextEl: '.nxt-desktop-swiper-next',
+      prevEl: '.nxt-desktop-swiper-prev',
+    },
+    spaceBetween: 0,
+  });
+
+  {% if section.settings.grid_columns_mobile == '1' %}
+  // Mobile Swiper
+  var mobileSwiper = new Swiper('.nxt-mobile-swiper', {
+    slidesPerView: 1.4,
+    spaceBetween: 10,
+  });
+
+  // Handle window resize to update swipers
+  window.addEventListener('resize', function() {
+    setTimeout(function() {
+      desktopSwiper.update();
+      mobileSwiper.update();
+    }, 100);
+  });
+  {% endif %}
+</script>
+
+{% schema %}
+{
+  "name": "NXT All Courses Hero",
+  "class": "nxt-allCourses__area",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Explore All Courses"
+    },
+    {
+      "type": "text",
+      "id": "sub_title",
+      "label": "Sub Title",
+      "default": "Browse our complete course library and gain the skills you need to grow, adapt, and succeed in today's fast-changing world"
+    },
+    {
+      "type": "header",
+      "content": "Grid Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "grid_columns",
+      "label": "Desktop Grid Columns",
+      "options": [
+        {
+          "value": "2",
+          "label": "2 Columns"
+        },
+        {
+          "value": "3",
+          "label": "3 Columns (Recommended)"
+        },
+        {
+          "value": "4",
+          "label": "4 Columns"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "grid_columns_tablet",
+      "label": "Tablet Grid Columns",
+      "options": [
+        {
+          "value": "2",
+          "label": "2 Columns"
+        },
+        {
+          "value": "3",
+          "label": "3 Columns"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "grid_columns_mobile",
+      "label": "Mobile Grid Columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 Column"
+        },
+        {
+          "value": "2",
+          "label": "2 Columns"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "label": "Grid Gap",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Card Settings"
+    },
+    {
+      "type": "range",
+      "id": "card_min_height",
+      "min": 100,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Card Minimum Height",
+      "default": 170
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Border Radius",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "card_padding",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Padding",
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Title Font Size",
+      "default": 36
+    },
+    {
+      "type": "select",
+      "id": "card_title_weight",
+      "label": "Card Title Font Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "header",
+      "content": "Section Layout"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 160
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Swiper Margin Top",
+      "default": 75
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation",
+      "label": "Show Navigation Arrows",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "nav_button_size",
+      "min": 30,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Navigation Button Size",
+      "default": 50
+    },
+    {
+      "type": "color",
+      "id": "nav_button_bg",
+      "label": "Navigation Button Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_color",
+      "label": "Navigation Button Color",
+      "default": "#1B1B1B"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Collection Card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "background_image",
+          "label": "Collection Card Background Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "big_card",
+          "label": "Highlight Card (Big)",
+          "default": false,
+          "info": "Only works for 1st or 3rd card position. Max 5 cards per slide when highlighted."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NXT All Courses Hero",
+      "category": "All Courses",
+      "blocks": [
+        {
+          "type": "collection_card",
+          "settings": {
+            "big_card": true
+          }
+        },
+        {
+          "type": "collection_card"
+        },
+        {
+          "type": "collection_card"
+        },
+        {
+          "type": "collection_card"
+        },
+        {
+          "type": "collection_card"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

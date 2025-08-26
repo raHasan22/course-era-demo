@@ -1,0 +1,153 @@
+{% comment %}
+  Renders a product card
+
+  Accepts:
+  - card_product: {Object} Product Liquid object (optional)
+  - media_aspect_ratio: {String} Size of the product image card. Values are "square" and "portrait". Default is "square" (optional)
+  - image_shape: {String} Image mask to apply to the product image card. Values are "arch", "blob", "chevronleft", "chevronright", "diamond", "parallelogram", and "round". (optional)
+  - show_secondary_image: {Boolean} Show the secondary image on hover. Default: false (optional)
+  - show_vendor: {Boolean} Show the product vendor. Default: false
+  - show_rating: {Boolean} Show the product rating. Default: false
+  - extend_height: {Boolean} Card height extends to available container space. Default: true (optional)
+  - lazy_load: {Boolean} Image should be lazy loaded. Default: true (optional)
+  - skip_styles: {Boolean} Don't include component styles. Useful when rendering multiple product cards in a loop. Default: false (optional)
+  - quick_add: {Boolean} Show the quick add button.
+  - section_id: {String} The ID of the section that contains this card.
+  - horizontal_class: {Boolean} Add a card--horizontal class if set to true. Default: false (optional)
+  - horizontal_quick_add: {Boolean} Changes the quick add button styles when set to true. Default: false (optional)
+  - placeholder_image: {String} The placeholder image to use when no product exists. Default: 'product-apparel-2' (optional)
+
+  Usage:
+  {% render 'card-product', show_vendor: section.settings.show_vendor %}
+{% endcomment %}
+
+{%- if card_product and card_product != empty -%}
+  <a href="{{ card_product.url }}" class="nxt-course__card">
+    <div class="course-image-wrapper">
+      {%- if card_product.featured_media -%}
+        <img
+          srcset="
+            {%- if card_product.featured_media.width >= 165 -%}{{ card_product.featured_media | image_url: width: 165 }} 165w,{%- endif -%}
+            {%- if card_product.featured_media.width >= 360 -%}{{ card_product.featured_media | image_url: width: 360 }} 360w,{%- endif -%}
+            {%- if card_product.featured_media.width >= 533 -%}{{ card_product.featured_media | image_url: width: 533 }} 533w,{%- endif -%}
+            {%- if card_product.featured_media.width >= 720 -%}{{ card_product.featured_media | image_url: width: 720 }} 720w,{%- endif -%}
+            {%- if card_product.featured_media.width >= 940 -%}{{ card_product.featured_media | image_url: width: 940 }} 940w,{%- endif -%}
+            {%- if card_product.featured_media.width >= 1066 -%}{{ card_product.featured_media | image_url: width: 1066 }} 1066w,{%- endif -%}
+            {{ card_product.featured_media | image_url }} {{ card_product.featured_media.width }}w
+          "
+          src="{{ card_product.featured_media | image_url: width: 533 }}"
+          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+          alt="{{ card_product.featured_media.alt | escape }}"
+          class="motion-reduce course-image"
+          {% unless lazy_load == false %}
+            loading="lazy"
+          {% endunless %}
+          width="{{ card_product.featured_media.width }}"
+          height="{{ card_product.featured_media.height }}"
+        >
+      {%- else -%}
+        <img src="https://placehold.co/285x170" alt="Product Image">
+      {%- endif -%}
+
+      {% assign badge = card_product.metafields.custom.course_badge | default: 'New AI skills' %}
+      {% if badge %}
+        <div class="course-badge-ai">
+          <svg width="22" height="21" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.1689 3.86831C16.1472 3.81633 16.1107 3.77191 16.0638 3.74067C16.017 3.70942 15.9619 3.69275 15.9056 3.69275C15.8493 3.69275 15.7943 3.70942 15.7474 3.74067C15.7006 3.77191 15.664 3.81633 15.6424 3.86831L15.232 4.87344C15.1844 4.99023 15.1139 5.09633 15.0247 5.18552C14.9355 5.27471 14.8294 5.34518 14.7126 5.3928L13.7065 5.80422C13.6545 5.82586 13.6101 5.86241 13.5788 5.90926C13.5476 5.95611 13.5309 6.01116 13.5309 6.06747C13.5309 6.12378 13.5476 6.17883 13.5788 6.22568C13.6101 6.27253 13.6545 6.30908 13.7065 6.33071L14.7126 6.74111C14.8294 6.78874 14.9355 6.85921 15.0247 6.9484C15.1139 7.03759 15.1844 7.14369 15.232 7.26048L15.6424 8.26662C15.664 8.31861 15.7006 8.36302 15.7474 8.39427C15.7943 8.42551 15.8493 8.44219 15.9056 8.44219C15.9619 8.44219 16.017 8.42551 16.0638 8.39427C16.1107 8.36302 16.1472 8.31861 16.1689 8.26662L16.5793 7.26048C16.627 7.14372 16.6974 7.03764 16.7866 6.94846C16.8758 6.85928 16.9819 6.78879 17.0986 6.74111L18.1048 6.33071C18.1568 6.30908 18.2012 6.27253 18.2324 6.22568C18.2637 6.17883 18.2803 6.12378 18.2803 6.06747C18.2803 6.01116 18.2637 5.95611 18.2324 5.90926C18.2012 5.86241 18.1568 5.82586 18.1048 5.80422L17.0986 5.3928C16.9819 5.34513 16.8758 5.27464 16.7866 5.18546C16.6974 5.09628 16.627 4.9902 16.5793 4.87344L16.1689 3.86831ZM10.8011 5.57C10.7655 5.48268 10.7047 5.40795 10.6264 5.35534C10.5481 5.30273 10.456 5.27464 10.3617 5.27464C10.2674 5.27464 10.1752 5.30273 10.0969 5.35534C10.0187 5.40795 9.95785 5.48268 9.92224 5.57L9.05154 7.70347C8.81303 8.28788 8.46033 8.81885 8.01408 9.26527C7.56783 9.71169 7.03701 10.0646 6.45268 10.3033L4.32023 11.173C4.23291 11.2086 4.15818 11.2695 4.10557 11.3477C4.05297 11.426 4.02487 11.5181 4.02487 11.6125C4.02487 11.7068 4.05297 11.7989 4.10557 11.8772C4.15818 11.9554 4.23291 12.0163 4.32023 12.0519L6.45268 12.9226C7.03691 13.1612 7.56768 13.514 8.01392 13.9602C8.46017 14.4064 8.81292 14.9372 9.05154 15.5214L9.92224 17.6539C9.95785 17.7412 10.0187 17.8159 10.0969 17.8685C10.1752 17.9211 10.2674 17.9492 10.3617 17.9492C10.456 17.9492 10.5481 17.9211 10.6264 17.8685C10.7047 17.8159 10.7655 17.7412 10.8011 17.6539L11.6708 15.5214C11.9095 14.9371 12.2624 14.4063 12.7088 13.96C13.1553 13.5138 13.6862 13.1611 14.2707 12.9226L16.4031 12.0519C16.4904 12.0163 16.5652 11.9554 16.6178 11.8772C16.6704 11.7989 16.6985 11.7068 16.6985 11.6125C16.6985 11.5181 16.6704 11.426 16.6178 11.3477C16.5652 11.2695 16.4904 11.2086 16.4031 11.173L14.2707 10.3033C13.6861 10.0647 13.1551 9.71186 12.7087 9.26543C12.2623 8.819 11.9094 8.28798 11.6708 7.70347L10.8011 5.57102V5.57Z" fill="#1B1B1B"/>
+          </svg>
+          <span>{{ badge }}</span>
+        </div>
+      {% endif %}
+    </div>
+    <div class="course-details">
+      <div class="course-header">
+        <div class="provider-info">
+          {% if card_product.metafields.custom.provider_img %}
+            <img
+              src="{{ card_product.metafields.custom.provider_img | img_url: '100x' }}"
+              alt="{{ card_product.metafields.custom.provider_name }}"
+              class="provider-logo"
+              width="auto"
+              height="auto"
+            >
+          {% endif %}
+          {% if card_product.metafields.custom.provider_name %}
+            <span class="provider-name">
+              {{ card_product.metafields.custom.provider_name | default: 'Provider' }}
+            </span>
+          {% endif %}
+        </div>
+        <h3 class="course-title">{{ card_product.title }}</h3>
+        <div class="course_description">
+          {{ card_product.description | strip_html | truncate: 100 }}
+        </div>
+      </div>
+
+      {% if card_product.metafields.custom.certificate_badge_type %}
+        <span class="certificate-badge">{{ card_product.metafields.custom.certificate_badge_type }}</span>
+      {% endif %}
+
+      <div class="nxt-course__meta">
+        <div class="nxt-course__meta-review">
+          {% assign rating = card_product.metafields.custom.course_rating | default: '4.7' %}
+          {% assign rating_count = card_product.metafields.custom.review_count %}
+
+          {% if rating %}
+            <span>{{ rating }}</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5.79883 0.157715L7.3929 3.96366L11.5052 4.30361L8.37809 6.99577L9.32554 11.0118L5.79883 8.86971L2.27212 11.0118L3.21956 6.99577L0.0924892 4.30361L4.20475 3.96366L5.79883 0.157715Z" fill="#7612FA"/>
+            </svg>
+          {% endif %}
+          {% if rating_count %}
+            <strong>({{ rating_count }} Reviews)</strong>
+          {% endif %}
+        </div>
+        <div class="nxt-course__meta-learners">
+          {% assign level = card_product.metafields.custom.course_level %}
+          {% assign certificate_type = card_product.metafields.custom.certificate_type
+            | default: 'Professional Certificate'
+          %}
+          {% assign duration = card_product.metafields.custom.course_duration %}
+          {% if level %}
+            <span>{{ level }}</span>
+          {% endif %}
+          {% if certificate_type %}
+            <span>{{ certificate_type }}</span>
+          {% endif %}
+          {% if duration %}
+            <span>{{ duration }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </a>
+{%- else -%}
+  <a href="#" class="nxt-course__card">
+    <div class="course-image-wrapper">
+      <img
+        src="https://cdn.builder.io/api/v1/image/assets/TEMP/b129c611774374cc30328e0b56296b05e105915a?placeholderIfAbsent=true&apiKey=326d7cf3bd1d4f02b7f26262f6d93150"
+        alt="Course thumbnail"
+        class="course-image"
+        width="auto"
+        height="auto"
+      >
+
+      <div class="course-badge-ai">
+        <svg width="22" height="21" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16.1689 3.86831C16.1472 3.81633 16.1107 3.77191 16.0638 3.74067C16.017 3.70942 15.9619 3.69275 15.9056 3.69275C15.8493 3.69275 15.7943 3.70942 15.7474 3.74067C15.7006 3.77191 15.664 3.81633 15.6424 3.86831L15.232 4.87344C15.1844 4.99023 15.1139 5.09633 15.0247 5.18552C14.9355 5.27471 14.8294 5.34518 14.7126 5.3928L13.7065 5.80422C13.6545 5.82586 13.6101 5.86241 13.5788 5.90926C13.5476 5.95611 13.5309 6.01116 13.5309 6.06747C13.5309 6.12378 13.5476 6.17883 13.5788 6.22568C13.6101 6.27253 13.6545 6.30908 13.7065 6.33071L14.7126 6.74111C14.8294 6.78874 14.9355 6.85921 15.0247 6.9484C15.1139 7.03759 15.1844 7.14369 15.232 7.26048L15.6424 8.26662C15.664 8.31861 15.7006 8.36302 15.7474 8.39427C15.7943 8.42551 15.8493 8.44219 15.9056 8.44219C15.9619 8.44219 16.017 8.42551 16.0638 8.39427C16.1107 8.36302 16.1472 8.31861 16.1689 8.26662L16.5793 7.26048C16.627 7.14372 16.6974 7.03764 16.7866 6.94846C16.8758 6.85928 16.9819 6.78879 17.0986 6.74111L18.1048 6.33071C18.1568 6.30908 18.2012 6.27253 18.2324 6.22568C18.2637 6.17883 18.2803 6.12378 18.2803 6.06747C18.2803 6.01116 18.2637 5.95611 18.2324 5.90926C18.2012 5.86241 18.1568 5.82586 18.1048 5.80422L17.0986 5.3928C16.9819 5.34513 16.8758 5.27464 16.7866 5.18546C16.6974 5.09628 16.627 4.9902 16.5793 4.87344L16.1689 3.86831ZM10.8011 5.57C10.7655 5.48268 10.7047 5.40795 10.6264 5.35534C10.5481 5.30273 10.456 5.27464 10.3617 5.27464C10.2674 5.27464 10.1752 5.30273 10.0969 5.35534C10.0187 5.40795 9.95785 5.48268 9.92224 5.57L9.05154 7.70347C8.81303 8.28788 8.46033 8.81885 8.01408 9.26527C7.56783 9.71169 7.03701 10.0646 6.45268 10.3033L4.32023 11.173C4.23291 11.2086 4.15818 11.2695 4.10557 11.3477C4.05297 11.426 4.02487 11.5181 4.02487 11.6125C4.02487 11.7068 4.05297 11.7989 4.10557 11.8772C4.15818 11.9554 4.23291 12.0163 4.32023 12.0519L6.45268 12.9226C7.03691 13.1612 7.56768 13.514 8.01392 13.9602C8.46017 14.4064 8.81292 14.9372 9.05154 15.5214L9.92224 17.6539C9.95785 17.7412 10.0187 17.8159 10.0969 17.8685C10.1752 17.9211 10.2674 17.9492 10.3617 17.9492C10.456 17.9492 10.5481 17.9211 10.6264 17.8685C10.7047 17.8159 10.7655 17.7412 10.8011 17.6539L11.6708 15.5214C11.9095 14.9371 12.2624 14.4063 12.7088 13.96C13.1553 13.5138 13.6862 13.1611 14.2707 12.9226L16.4031 12.0519C16.4904 12.0163 16.5652 11.9554 16.6178 11.8772C16.6704 11.7989 16.6985 11.7068 16.6985 11.6125C16.6985 11.5181 16.6704 11.426 16.6178 11.3477C16.5652 11.2695 16.4904 11.2086 16.4031 11.173L14.2707 10.3033C13.6861 10.0647 13.1551 9.71186 12.7087 9.26543C12.2623 8.819 11.9094 8.28798 11.6708 7.70347L10.8011 5.57102V5.57Z" fill="#1B1B1B"/>
+        </svg>
+
+        <span>Course Tag</span>
+      </div>
+    </div>
+    <div class="course-details">
+      <div class="course-header">
+        <div class="provider-info">
+          <span class="provider-name">Provider</span>
+        </div>
+        <h3 class="course-title">Course Title</h3>
+        <div class="course_description">Course description placeholder text.</div>
+      </div>
+    </div>
+  </a>
+{%- endif -%}

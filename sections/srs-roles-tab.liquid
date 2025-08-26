@@ -1,0 +1,614 @@
+{% schema %}
+{
+  "name": "Gulf  Roles Tabs",
+  "class": "gulf-roles-tab-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Choose your role"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Section Description",
+      "default": "Gain the knowledge and skills you need to advance."
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "url",
+      "id": "explore_button_link",
+      "label": "Explore Button Link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "header",
+      "content": "Tab Settings"
+    },
+    {
+      "type": "text",
+      "id": "tab1_name",
+      "label": "Tab 1 Name",
+      "default": "Popular"
+    },
+    {
+      "type": "collection_list",
+      "id": "tab1_collections",
+      "label": "Tab 1 Collections"
+    },
+    {
+      "type": "text",
+      "id": "tab2_name",
+      "label": "Tab 2 Name",
+      "default": "Software Engineering & IT"
+    },
+    {
+      "type": "collection_list",
+      "id": "tab2_collections",
+      "label": "Tab 2 Collections"
+    },
+    {
+      "type": "text",
+      "id": "tab3_name",
+      "label": "Tab 3 Name",
+      "default": "Business"
+    },
+    {
+      "type": "collection_list",
+      "id": "tab3_collections",
+      "label": "Tab 3 Collections"
+    },
+    {
+      "type": "text",
+      "id": "tab4_name",
+      "label": "Tab 4 Name",
+      "default": "Sales & Marketing"
+    },
+    {
+      "type": "collection_list",
+      "id": "tab4_collections",
+      "label": "Tab 4 Collections"
+    },
+    {
+      "type": "text",
+      "id": "tab5_name",
+      "label": "Tab 5 Name",
+      "default": "Data Science & Analytics"
+    },
+    {
+      "type": "collection_list",
+      "id": "tab5_collections",
+      "label": "Tab 5 Collections"
+    },
+    {
+      "type": "text",
+      "id": "tab6_name",
+      "label": "Tab 6 Name",
+      "default": "Healthcare"
+    },
+    {
+      "type": "collection_list",
+      "id": "tab6_collections",
+      "label": "Tab 6 Collections"
+    },
+    {
+      "type": "header",
+      "content": "Design Settings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Section Top Padding",
+      "default": 130
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Section Bottom Padding",
+      "default": 130
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Title Font Size",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Description Font Size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "cards_per_row",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "Cards Per Row (Desktop)",
+      "default": 3
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#f6f0e700"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card Border Color",
+      "default": "#171717"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SA Roles Collection Tabs",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}
+<style>
+    .gulf-roles-section {
+      padding: 0px 22px {{ section.settings.padding_bottom }}px;
+      margin-top: -172px;
+    }
+    .gulf-roles-section *{
+    margin: 0;
+    padding: 0;
+    }
+    .gulf-roles-section .btn-primary{
+        margin-top: 25px;
+    padding: clamp(10px, 2vw, 13px) clamp(20px, 5vw, 53px);
+    }
+    .gulf-roles-section .gulf-roles-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: 'Roboto', sans-serif;
+  }
+    .gulf-roles-filter-tab {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+    .gulf-roles-header {
+      text-align: center;
+      max-width: 648px;
+      margin: 0 auto;
+      margin-bottom: 40px;
+    }
+    .gulf-roles-header h2 {
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 1;
+      margin-bottom: 16px;
+      font-family: "Roboto", sans-serif;
+    }
+    .gulf-roles-header p {
+      font-size: 22px;
+      line-height: 1.7;
+      font-family: "Roboto", sans-serif;
+    }
+    .gulf-roles-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 auto;
+      margin-bottom: 32px;
+      width: auto;
+      border: .5px solid #ceceea70;
+    border-radius: 10px;
+    padding: 8px;
+    }
+
+    .gulf-roles-tab {
+      padding: 8px 24px;
+      border: none;
+      border-radius: 7px;
+      background: none;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: normal;
+      cursor: pointer;
+      font-family: 'Roboto', sans-serif;
+      white-space: nowrap;
+    }
+    .gulf-roles-tab.active {
+        color: white;
+      background-color: #1B1B1B;
+    }
+
+    .gulf-roles-tab-content {
+      display: none;
+      width: 100%;
+    }
+    .gulf-roles-tab-content.active {
+      display: block;
+    }
+    .gulf-roles-grid {
+      display: grid;
+      grid-template-columns: repeat({{ section.settings.cards_per_row }}, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .gulf-roles-card {
+      background-color: {{ section.settings.card_bg_color }};
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .gulf-roles-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .gulf-roles-image {
+      width: 100%;
+            height: 264.46px;
+    }
+    .gulf-roles-image img {
+      width: 100%;
+        height: 100%;
+    }
+    .gulf-roles-content {
+      padding: 25px 22px;
+            border: 1px solid {{ section.settings.card_border_color }};
+            border-top: none;
+            margin-top: -1px;
+            border-radius: 6px;
+            border-top-left-radius: 0px;
+            border-top-right-radius: 0px;
+    }
+    .gulf-roles-content h3 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 8px;
+      font-family: 'Roboto', sans-serif;
+    }
+    .gulf-roles-content p {
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      font-family: 'Roboto', sans-serif;
+    }
+    .gulf-roles-tags h4,
+    .gulf-roles-credentials h4 {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.7;
+      margin-bottom: 8px;
+      font-family: 'Roboto', sans-serif;
+    }
+    .gulf-roles-tags-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .gulf-roles-tag {
+      padding: 4px 8px;
+      background-color: #FFF7ED;
+      border: 1px solid #DCDCDC;
+      border-radius: 30px;
+      font-size: 14px;
+      line-height: 1.7;
+      font-family: 'Roboto', sans-serif;
+    }
+    .gulf-roles-credential {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-family: 'Roboto', sans-serif;
+    }
+    .gulf-roles-credential img {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 1px solid #CECEEA;
+    padding: 5px;
+      
+    }
+    .gulf-roles-credential span {
+      font-size: 18px;
+      line-height: 1.7;
+      font-family: 'Roboto', sans-serif;
+      color: #7612FA;
+    }
+    .gulf-roles-more {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      justify-content: start;
+      margin-top: 9px;
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.7;
+      cursor: pointer;
+      color: #7612FA;
+      font-family: 'Roboto', sans-serif;
+    }
+    .gulf-roles-more .arrow-down {
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 5px solid var(--primary-green-600);
+      transition: transform 0.3s ease;
+    }
+    .gulf-roles-more.active .arrow-down {
+      transform: rotate(180deg);
+    }
+    .gulf-roles-hidden-credentials {
+      display: none;
+      margin-top: 8px;
+    }
+
+    /* Responsive styles */
+    @media (max-width: 1200px) {
+      .gulf-roles-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .gulf-roles-section {
+        padding: 80px 16px;
+      }
+      .gulf-roles-header h2 {
+        font-size: 40px;
+      }
+      .gulf-roles-tabs {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        justify-content: flex-start;
+        width: 100%;
+        margin-bottom: 0;
+      }
+      .gulf-roles-tab {
+        flex: 0 0 auto;
+      }
+      .gulf-roles-grid {
+        grid-template-columns: 1fr;
+      }
+      .gulf-roles-filter-tab {
+        flex-direction: column;
+      }
+    }
+    @media (max-width: 480px) {
+      .gulf-roles-header h2 {
+        font-size: 32px;
+      }
+      .gulf-roles-content {
+        padding: 20px;
+      }
+    }
+    @media (max-width: 1320px) {
+        .gulf-roles-tabs{
+        gap: 10px;
+        }
+        .gulf-roles-tab{
+        padding:7px 16px;
+        font-size: 14px;
+        }
+     }
+    .gulf-roles-card-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      height: 100%;
+    }
+
+    .gulf-roles-card-link:hover {
+      text-decoration: none;
+      color: inherit;
+    }
+</style>
+
+<section class="gulf-roles-section">
+  <div class="gulf-roles-container">
+    <div class="gulf-roles-header">
+      <h2>{{ section.settings.title }}</h2>
+      <p>{{ section.settings.description }}</p>
+      
+    <button
+      class="gulf-roles-explore-btn btn-primary"
+      onclick="window.location.href='{{ section.settings.explore_button_link }}'"
+    >
+      Explore all roles
+    </button>
+    </div>
+
+    <div class="gulf-roles-filter-tab">
+      <div class="gulf-roles-tabs">
+        {% for i in (1..6) %}
+          {% assign tab_name_setting = 'tab' | append: i | append: '_name' %}
+          {% assign tab_collections_setting = 'tab' | append: i | append: '_collections' %}
+
+          {% if section.settings[tab_name_setting] != blank %}
+            <button
+              class="gulf-roles-tab {% if forloop.first %}active{% endif %}"
+              data-tab="tab-{{ i }}"
+            >
+              {{ section.settings[tab_name_setting] }}
+            </button>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    {% for i in (1..6) %}
+      {% assign tab_name_setting = 'tab' | append: i | append: '_name' %}
+      {% assign tab_collections_setting = 'tab' | append: i | append: '_collections' %}
+
+      {% if section.settings[tab_name_setting] != blank %}
+        <div
+          class="gulf-roles-tab-content {% if forloop.first %}active{% endif %}"
+          id="tab-{{ i }}"
+        >
+          <div class="gulf-roles-grid">
+            {% for collection in section.settings[tab_collections_setting] %}
+              {% assign credential_images = collection.metafields.custom.credential_images.value %}
+              {% assign credential_names = collection.metafields.custom.credential_names.value %}
+
+              <div class="gulf-roles-card">
+                <a href="{{ collection.url }}" class="gulf-roles-card-link">
+                  <div class="gulf-roles-image white-bg">
+                    {% if collection.image %}
+                      <img
+                        src="{{ collection.image | img_url: '600x' }}"
+                        alt="{{ collection.title }}"
+                        loading="lazy"
+                        width="auto"
+                        height="auto"
+                      >
+                    {% else %}
+                      {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {% endif %}
+                  </div>
+
+                  <div class="gulf-roles-content">
+                    <h3>{{ collection.title }}</h3>
+                    <p>{{ collection.description | strip_html | truncate: 150 }}</p>
+
+                    {% if credential_images != blank and credential_names != blank %}
+                      <div class="gulf-roles-credentials">
+                        <h4>Credentials</h4>
+
+                        {% comment %} Show first 2 credentials by default {% endcomment %}
+                        {% for credential_image in credential_images limit: 2 %}
+                          {% if credential_names[forloop.index0] != blank %}
+                            {% assign index = forloop.index0 %}
+                            <div class="gulf-roles-credential">
+                              <img
+                                src="{{ credential_image | img_url: '60x60', crop: 'center' }}"
+                                alt="{{ credential_names[index] }}"
+                                loading="lazy"
+                                width="28"
+                                height="28"
+                              >
+                              <span>{{ credential_names[index] }}</span>
+                            </div>
+                          {% endif %}
+                        {% endfor %}
+
+                        {% if credential_names.size > 2 %}
+                          <div class="gulf-roles-hidden-credentials">
+                            {% for credential_image in credential_images offset: 2 %}
+                              {% assign computed_index = forloop.index0 | plus: 2 %}
+                              {% if credential_names[computed_index] != blank %}
+                                <div class="gulf-roles-credential">
+                                  <img
+                                    src="{{ credential_image | img_url: '60x60', crop: 'center' }}"
+                                    alt="{{ credential_names[computed_index] }}"
+                                    loading="lazy"
+                                    width="28"
+                                    height="28"
+                                  >
+                                  <span>{{ credential_names[computed_index] }}</span>
+                                </div>
+                              {% endif %}
+                            {% endfor %}
+                          </div>
+                          <div
+                            class="gulf-roles-more"
+                            data-count="{{ credential_names.size | minus: 2 }}"
+                            onclick="event.preventDefault(); event.stopPropagation();"
+                          >
+                            <span>+{{ credential_names.size | minus: 2 }} more</span>
+                          </div>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                  </div>
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Tab switching functionality
+    const tabs = document.querySelectorAll('.gulf-roles-tab');
+    const tabContents = document.querySelectorAll('.gulf-roles-tab-content');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', function () {
+        // Remove active class from all tabs
+        tabs.forEach((t) => t.classList.remove('active'));
+
+        // Add active class to clicked tab
+        this.classList.add('active');
+
+        // Hide all tab contents
+        tabContents.forEach((content) => content.classList.remove('active'));
+
+        // Show the corresponding tab content
+        const tabId = this.getAttribute('data-tab');
+        document.getElementById(tabId).classList.add('active');
+      });
+    });
+
+    // Handle "Show More" functionality for credentials
+    const moreButtons = document.querySelectorAll('.gulf-roles-more');
+
+    moreButtons.forEach((button) => {
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+        // Toggle active class on the button
+        this.classList.toggle('active');
+
+        // Find the hidden credentials container
+        const credentialsSection = this.closest('.gulf-roles-content');
+        const hiddenCredentials = credentialsSection.querySelector('.gulf-roles-hidden-credentials');
+
+        if (hiddenCredentials) {
+          if (hiddenCredentials.style.display === 'block') {
+            hiddenCredentials.style.display = 'none';
+            // Update button text to show "+X more"
+            const count = this.getAttribute('data-count');
+            this.querySelector('span').textContent = `+${count} more`;
+          } else {
+            hiddenCredentials.style.display = 'block';
+            // Update button text to "Show less"
+            this.querySelector('span').textContent = 'Show less';
+          }
+        }
+      });
+    });
+  });
+</script>

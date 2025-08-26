@@ -1,0 +1,811 @@
+{% comment %}
+  SRS Hero Section - Dynamic Shopify Section
+  Features: Customizable content, colors, spacing, background, buttons, and partner logos
+{% endcomment %}
+
+{%- liquid
+    assign section_id = 'srs-hero-section-' | append: section.id
+    assign background_image = section.settings.background_image
+    assign background_color = section.settings.background_color
+    assign section_padding_top = section.settings.section_padding_top
+    assign section_padding_bottom = section.settings.section_padding_bottom
+    assign section_padding_left = section.settings.section_padding_left
+    assign section_padding_right = section.settings.section_padding_right
+    assign background_size = section.settings.background_size
+    assign background_position = section.settings.background_position
+    assign background_repeat = section.settings.background_repeat
+    assign container_max_width = section.settings.container_max_width
+    assign content_alignment = section.settings.content_alignment
+    assign hero_title = section.settings.hero_title
+    assign hero_description = section.settings.hero_description
+    assign title_color = section.settings.title_color
+    assign description_color = section.settings.description_color
+    assign text_gap = section.settings.text_gap
+    assign main_gap = section.settings.main_gap
+    assign content_gap = section.settings.content_gap
+    assign button_gap = section.settings.button_gap
+    assign primary_button_text = section.settings.primary_button_text
+    assign primary_button_url = section.settings.primary_button_url
+    assign primary_button_bg_color = section.settings.primary_button_bg_color
+    assign primary_button_text_color = section.settings.primary_button_text_color
+    assign primary_button_border_radius = section.settings.primary_button_border_radius
+    assign primary_button_padding = section.settings.primary_button_padding
+    assign primary_button_min_width = section.settings.primary_button_min_width
+    assign secondary_button_text = section.settings.secondary_button_text
+    assign secondary_button_url = section.settings.secondary_button_url
+    assign secondary_button_bg_color = section.settings.secondary_button_bg_color
+    assign secondary_button_text_color = section.settings.secondary_button_text_color
+    assign secondary_button_border_color = section.settings.secondary_button_border_color
+    assign secondary_button_border_radius = section.settings.secondary_button_border_radius
+    assign secondary_button_padding = section.settings.secondary_button_padding
+    assign secondary_button_min_width = section.settings.secondary_button_min_width
+    assign show_partners_section = section.settings.show_partners_section
+    assign partners_text = section.settings.partners_text
+    assign partners_text_color = section.settings.partners_text_color
+    assign partners_gap = section.settings.partners_gap
+    assign logo_gap = section.settings.logo_gap
+    assign logo_max_width = section.settings.logo_max_width
+    assign logo_grayscale = section.settings.logo_grayscale
+    assign logo_opacity = section.settings.logo_opacity
+    assign show_hover_effects = section.settings.show_hover_effects
+    assign enable_mobile_optimization = section.settings.enable_mobile_optimization
+  -%}
+  
+  <style>
+    #{{ section_id }} * {
+      margin: 0;
+      padding: 0;
+      text-decoration: none;
+    }
+    
+    #{{ section_id }} {
+      background-image: {% if background_image %}url('{{ background_image | image_url }}'){% else %}none{% endif %};
+      background-color: {{ background_color }};
+      background-size: {{ background_size }};
+      background-position: {{ background_position }};
+      background-repeat: {{ background_repeat }};
+      padding: {{ section_padding_top }}px {{ section_padding_right }}px {{ section_padding_bottom }}px {{ section_padding_left }}px;
+      display: flex;
+      align-items: center;
+      font-family: 'Roboto', sans-serif;
+      margin-top: -86px;
+    }
+    
+    #{{ section_id }} .srs-container {
+      max-width: {{ container_max_width }}px;
+      width: 100%;
+      margin: 0 auto;
+    }
+  
+    #{{ section_id }} .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: {{ content_alignment }};
+      gap: {{ content_gap }}px;
+      width: 100%;
+    }
+  
+    #{{ section_id }} .hero-main {
+      display: flex;
+      flex-direction: column;
+      align-items: {{ content_alignment }};
+      gap: {{ main_gap }}px;
+      max-width: 820px;
+      width: 100%;
+    }
+  
+    #{{ section_id }} .hero-text-section {
+      display: flex;
+      flex-direction: column;
+      align-items: {{ content_alignment }};
+      gap: {{ text_gap }}px;
+      max-width: 820px;
+      width: 100%;
+    }
+  
+    #{{ section_id }} .hero-title {
+      text-align: {{ content_alignment }};
+      color: {{ title_color }};
+      font-size: 64px;
+      font-weight: 600;
+      line-height: 92px;
+      word-wrap: break-word;
+      transition: all 0.3s ease;
+    }
+  
+    {% if show_hover_effects %}
+    #{{ section_id }} .hero-title:hover {
+      color: #7612FA;
+      transform: scale(1.02);
+    }
+    {% endif %}
+  
+    #{{ section_id }} .hero-description {
+      text-align: {{ content_alignment }};
+      color: {{ description_color }};
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 33px;
+      word-wrap: break-word;
+      transition: all 0.3s ease;
+    }
+  
+    {% if show_hover_effects %}
+    #{{ section_id }} .hero-description:hover {
+      color: #1B1B1B;
+    }
+    {% endif %}
+  
+    #{{ section_id }} .hero-buttons {
+      display: flex;
+      align-items: center;
+      gap: {{ button_gap }}px;
+      flex-wrap: wrap;
+      justify-content: {{ content_alignment }};
+    }
+  
+    #{{ section_id }} .btn-primary {
+      background: linear-gradient(129deg, #40DDFF 0%, #7612FA 25%, #FA12E3 100%);
+      box-shadow: 0px 0px 0px 1px rgba(0, 0, 0, 0.15) inset;
+      border-radius: {{ primary_button_border_radius }}px;
+      border: none;
+      padding: {{ primary_button_padding }}px;
+      color: {{ primary_button_text_color }};
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 28px;
+      cursor: pointer;
+      min-width: {{ primary_button_min_width }}px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+  
+    {% if show_hover_effects %}
+    #{{ section_id }} .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0px 8px 25px rgba(118, 18, 250, 0.3);
+      background: linear-gradient(129deg, #5DE8FF 0%, #8A2FFA 25%, #FF2AEF 100%);
+    }
+  
+    #{{ section_id }} .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0px 4px 15px rgba(118, 18, 250, 0.2);
+    }
+    {% endif %}
+  
+    #{{ section_id }} .btn-secondary {
+      background: {{ secondary_button_bg_color }};
+      box-shadow: 0px 0px 0px 0.5px {{ secondary_button_border_color }} inset;
+      border-radius: {{ secondary_button_border_radius }}px;
+      border: none;
+      padding: {{ secondary_button_padding }}px;
+      color: {{ secondary_button_text_color }};
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 28px;
+      cursor: pointer;
+      min-width: {{ secondary_button_min_width }}px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+  
+    {% if show_hover_effects %}
+    #{{ section_id }} .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.75);
+      box-shadow: 0px 8px 25px rgba(118, 18, 250, 0.2), 0px 0px 0px 1px {{ secondary_button_border_color }} inset;
+      color: #5A0FD8;
+    }
+  
+    #{{ section_id }} .btn-secondary:active {
+      transform: translateY(0);
+      box-shadow: 0px 4px 15px rgba(118, 18, 250, 0.1), 0px 0px 0px 1px {{ secondary_button_border_color }} inset;
+    }
+    {% endif %}
+  
+    #{{ section_id }} .partners-section {
+      display: flex;
+      flex-direction: column;
+      align-items: {{ content_alignment }};
+      gap: {{ partners_gap }}px;
+      width: 100%;
+    }
+  
+    #{{ section_id }} .partners-logos {
+      display: flex;
+      align-items: center;
+      gap: {{ logo_gap }}px;
+      flex-wrap: wrap;
+      justify-content: {{ content_alignment }};
+    }
+  
+    #{{ section_id }} .partner-logo {
+      max-width: {{ logo_max_width }}px;
+      height: auto;
+      object-fit: contain;
+      transition: all 0.3s ease;
+      filter: grayscale({{ logo_grayscale }}%);
+      opacity: {{ logo_opacity }};
+    }
+  
+    {% if show_hover_effects %}
+    #{{ section_id }} .partner-logo:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+      transform: scale(1.1);
+    }
+    {% endif %}
+  
+    #{{ section_id }} .partners-text {
+      text-align: {{ content_alignment }};
+      color: {{ partners_text_color }};
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 35.20px;
+      word-wrap: break-word;
+    }
+  
+    {% if enable_mobile_optimization %}
+    @media (max-width: 768px) {
+      #{{ section_id }} {
+        background-size: cover;
+      }
+      #{{ section_id }} .hero-title {
+        font-size: 48px;
+        line-height: 60px;
+      }
+  
+      #{{ section_id }} .hero-description {
+        font-size: 18px;
+        line-height: 28px;
+      }
+  
+      #{{ section_id }} .hero-buttons {
+        flex-direction: column;
+        gap: 20px;
+      }
+  
+      #{{ section_id }} .btn-primary,
+      #{{ section_id }} .btn-secondary {
+        min-width: 280px;
+      }
+  
+      #{{ section_id }} .partners-logos {
+        gap: 30px;
+      }
+  
+      #{{ section_id }} .partner-logo {
+        max-width: 100px;
+      }
+    }
+  
+    @media (max-width: 480px) {
+      #{{ section_id }} {
+        padding: 80px 0 120px 0;
+        margin-top: -20px;
+      }
+  
+      #{{ section_id }} .hero-title {
+        font-size: 36px;
+        line-height: 44px;
+      }
+  
+      #{{ section_id }} .hero-description {
+        font-size: 16px;
+        line-height: 24px;
+      }
+  
+      #{{ section_id }} .btn-primary,
+      #{{ section_id }} .btn-secondary {
+        min-width: 250px;
+        font-size: 18px;
+      }
+    }
+    {% endif %}
+  </style>
+  
+  <section id="{{ section_id }}" class="srs-hero-section">
+    <div class="srs-container">
+      <div class="hero-content">
+        <div class="hero-main">
+          <div class="hero-text-section">
+            {% if hero_title != blank %}
+              <h1 class="hero-title">{{ hero_title }}</h1>
+            {% endif %}
+            {% if hero_description != blank %}
+              <p class="hero-description">{{ hero_description }}</p>
+            {% endif %}
+          </div>
+          <div class="hero-buttons">
+            {% if primary_button_text != blank and primary_button_url != blank %}
+              <a href="{{ primary_button_url }}" class="btn-primary">{{ primary_button_text }}</a>
+            {% endif %}
+            {% if secondary_button_text != blank and secondary_button_url != blank %}
+              <a href="{{ secondary_button_url }}" class="btn-secondary">{{ secondary_button_text }}</a>
+            {% endif %}
+          </div>
+        </div>
+        {% if show_partners_section %}
+          <div class="partners-section">
+            <div class="partners-logos">
+              {% for block in section.blocks %}
+                {% if block.type == 'partner_logo' and block.settings.logo_image != blank %}
+                  <img 
+                    class="partner-logo" 
+                    src="{{ block.settings.logo_image | image_url: width: 140 }}" 
+                    alt="{{ block.settings.logo_alt_text | default: 'Partner Logo' }}"
+                    loading="lazy"
+                  />
+                {% endif %}
+              {% endfor %}
+            </div>
+            {% if partners_text != blank %}
+              <p class="partners-text">{{ partners_text }}</p>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  
+  {% schema %}
+  {
+    "name": "SRS Hero Section",
+    "tag": "section",
+    "class": "section",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Background Settings"
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "Background Image"
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "select",
+        "id": "background_size",
+        "label": "Background Size",
+        "options": [
+          { "value": "cover", "label": "Cover" },
+          { "value": "contain", "label": "Contain" },
+          { "value": "auto", "label": "Auto" }
+        ],
+        "default": "contain"
+      },
+      {
+        "type": "select",
+        "id": "background_position",
+        "label": "Background Position",
+        "options": [
+          { "value": "center", "label": "Center" },
+          { "value": "top", "label": "Top" },
+          { "value": "bottom", "label": "Bottom" },
+          { "value": "left", "label": "Left" },
+          { "value": "right", "label": "Right" }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "select",
+        "id": "background_repeat",
+        "label": "Background Repeat",
+        "options": [
+          { "value": "no-repeat", "label": "No Repeat" },
+          { "value": "repeat", "label": "Repeat" },
+          { "value": "repeat-x", "label": "Repeat X" },
+          { "value": "repeat-y", "label": "Repeat Y" }
+        ],
+        "default": "no-repeat"
+      },
+      {
+        "type": "header",
+        "content": "Layout Settings"
+      },
+      {
+        "type": "range",
+        "id": "section_padding_top",
+        "min": 0,
+        "max": 300,
+        "step": 10,
+        "unit": "px",
+        "label": "Top Padding",
+        "default": 160
+      },
+      {
+        "type": "range",
+        "id": "section_padding_bottom",
+        "min": 0,
+        "max": 300,
+        "step": 10,
+        "unit": "px",
+        "label": "Bottom Padding",
+        "default": 270
+      },
+      {
+        "type": "range",
+        "id": "section_padding_left",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "px",
+        "label": "Left Padding",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "section_padding_right",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "px",
+        "label": "Right Padding",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "container_max_width",
+        "min": 800,
+        "max": 1400,
+        "step": 10,
+        "unit": "px",
+        "label": "Container Max Width",
+        "default": 1210
+      },
+      {
+        "type": "select",
+        "id": "content_alignment",
+        "label": "Content Alignment",
+        "options": [
+          { "value": "center", "label": "Center" },
+          { "value": "flex-start", "label": "Left" },
+          { "value": "flex-end", "label": "Right" }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "header",
+        "content": "Content Settings"
+      },
+      {
+        "type": "text",
+        "id": "hero_title",
+        "label": "Hero Title",
+        "default": "Learn without limits"
+      },
+      {
+        "type": "textarea",
+        "id": "hero_description",
+        "label": "Hero Description",
+        "default": "Start, switch, or advance your career with more than 10,000 courses, Professional Certificates, and degrees from world-class universities and companies."
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Title Color",
+        "default": "#1B1B1B"
+      },
+      {
+        "type": "color",
+        "id": "description_color",
+        "label": "Description Color",
+        "default": "#636363"
+      },
+      
+      {
+        "type": "range",
+        "id": "text_gap",
+        "min": 10,
+        "max": 50,
+        "step": 5,
+        "unit": "px",
+        "label": "Text Gap",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "main_gap",
+        "min": 20,
+        "max": 80,
+        "step": 5,
+        "unit": "px",
+        "label": "Main Content Gap",
+        "default": 40
+      },
+      {
+        "type": "range",
+        "id": "content_gap",
+        "min": 30,
+        "max": 100,
+        "step": 5,
+        "unit": "px",
+        "label": "Content Gap",
+        "default": 65
+      },
+      {
+        "type": "header",
+        "content": "Primary Button Settings"
+      },
+      {
+        "type": "text",
+        "id": "primary_button_text",
+        "label": "Primary Button Text",
+        "default": "Join for Free"
+      },
+      {
+        "type": "url",
+        "id": "primary_button_url",
+        "label": "Primary Button URL"
+      },
+             {
+         "type": "color",
+         "id": "primary_button_bg_color",
+         "label": "Primary Button Background",
+         "default": "#7612FA"
+       },
+      {
+        "type": "color",
+        "id": "primary_button_text_color",
+        "label": "Primary Button Text Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "range",
+        "id": "primary_button_border_radius",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "label": "Primary Button Border Radius",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "primary_button_padding",
+        "min": 8,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "label": "Primary Button Padding",
+        "default": 13
+      },
+      {
+        "type": "range",
+        "id": "primary_button_min_width",
+        "min": 150,
+        "max": 400,
+        "step": 10,
+        "unit": "px",
+        "label": "Primary Button Min Width",
+        "default": 220
+      },
+      {
+        "type": "header",
+        "content": "Secondary Button Settings"
+      },
+      {
+        "type": "text",
+        "id": "secondary_button_text",
+        "label": "Secondary Button Text",
+        "default": "Try Coursera for Business"
+      },
+      {
+        "type": "url",
+        "id": "secondary_button_url",
+        "label": "Secondary Button URL"
+      },
+      {
+        "type": "color",
+        "id": "secondary_button_bg_color",
+        "label": "Secondary Button Background",
+        "default": "rgba(255, 255, 255, 0.55)"
+      },
+      {
+        "type": "color",
+        "id": "secondary_button_text_color",
+        "label": "Secondary Button Text Color",
+        "default": "#7612FA"
+      },
+      {
+        "type": "color",
+        "id": "secondary_button_border_color",
+        "label": "Secondary Button Border Color",
+        "default": "#7612FA"
+      },
+      {
+        "type": "range",
+        "id": "secondary_button_border_radius",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "label": "Secondary Button Border Radius",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "secondary_button_padding",
+        "min": 8,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "label": "Secondary Button Padding",
+        "default": 13
+      },
+      {
+        "type": "range",
+        "id": "secondary_button_min_width",
+        "min": 150,
+        "max": 400,
+        "step": 10,
+        "unit": "px",
+        "label": "Secondary Button Min Width",
+        "default": 320
+      },
+      {
+        "type": "range",
+        "id": "button_gap",
+        "min": 10,
+        "max": 50,
+        "step": 5,
+        "unit": "px",
+        "label": "Button Gap",
+        "default": 30
+      },
+      {
+        "type": "header",
+        "content": "Partners Section Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_partners_section",
+        "label": "Show Partners Section",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "partners_text",
+        "label": "Partners Text",
+        "default": "We collaborate with 350+ leading universities and companies"
+      },
+      {
+        "type": "color",
+        "id": "partners_text_color",
+        "label": "Partners Text Color",
+        "default": "#636363"
+      },
+      
+      {
+        "type": "range",
+        "id": "partners_gap",
+        "min": 20,
+        "max": 80,
+        "step": 5,
+        "unit": "px",
+        "label": "Partners Section Gap",
+        "default": 45
+      },
+      {
+        "type": "range",
+        "id": "logo_gap",
+        "min": 20,
+        "max": 100,
+        "step": 5,
+        "unit": "px",
+        "label": "Logo Gap",
+        "default": 60
+      },
+      {
+        "type": "range",
+        "id": "logo_max_width",
+        "min": 60,
+        "max": 200,
+        "step": 10,
+        "unit": "px",
+        "label": "Logo Max Width",
+        "default": 140
+      },
+      {
+        "type": "range",
+        "id": "logo_grayscale",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "%",
+        "label": "Logo Grayscale",
+        "default": 100
+      },
+                           {
+          "type": "range",
+          "id": "logo_opacity",
+          "min": 0.1,
+          "max": 1.0,
+          "step": 0.1,
+          "unit": "op",
+          "label": "Logo Opacity",
+          "default": 0.7
+        },
+      {
+        "type": "header",
+        "content": "Effects & Optimization"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_hover_effects",
+        "label": "Show Hover Effects",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_mobile_optimization",
+        "label": "Enable Mobile Optimization",
+        "default": true
+      }
+    ],
+    "blocks": [
+      {
+        "type": "partner_logo",
+        "name": "Partner Logo",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "logo_image",
+            "label": "Logo Image"
+          },
+          {
+            "type": "text",
+            "id": "logo_alt_text",
+            "label": "Logo Alt Text",
+            "info": "For accessibility"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "SA Hero Section",
+        "blocks": [
+          {
+            "type": "partner_logo"
+          },
+          {
+            "type": "partner_logo"
+          },
+          {
+            "type": "partner_logo"
+          },
+          {
+            "type": "partner_logo"
+          },
+          {
+            "type": "partner_logo"
+          },
+          {
+            "type": "partner_logo"
+          },
+          {
+            "type": "partner_logo"
+          },
+          {
+            "type": "partner_logo"
+          }
+        ]
+      }
+    ]
+  }
+  {% endschema %}

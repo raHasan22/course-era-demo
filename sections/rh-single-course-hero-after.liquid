@@ -1,0 +1,719 @@
+{% style %}
+    .rh-single-course-hero-after-sec {
+    background: #ffffff;
+    padding: {{ section.settings.top_padding | default: 50 }}px 20px {{ section.settings.bottom_padding | default: 50 }}px;
+    position: relative;
+}
+
+.rh-single-course-hero-after-sec .container_rh {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.rh-single-course-hero-after-sec .container_rh .rh-single-course-hero-after-left {
+    max-width: 920px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Navigation Tabs */
+.rh-single-course-hero-after-sec .nav-tabs-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.rh-single-course-hero-after-sec .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.rh-single-course-hero-after-sec .nav-tab {
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    text-decoration: none;
+    display: block;
+}
+
+.rh-single-course-hero-after-sec .nav-tab.active {
+    background: #F9F5FF;
+}
+.rh-single-course-hero-after-sec .nav-tab:hover {
+    background: #F9F5FF;
+}
+
+.rh-single-course-hero-after-sec .nav-tab-text {
+    color: #1B1B1B;
+    font-size: 16px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600;
+    line-height: 24px;
+    text-decoration: none;
+}
+
+.rh-single-course-hero-after-sec .nav-tab.active .nav-tab-text {
+    color: #7612FA;
+    text-decoration: underline;
+}
+.rh-single-course-hero-after-sec .nav-tab:hover .nav-tab-text {
+    color: #7612FA;
+    text-decoration: underline;
+}
+
+.rh-single-course-hero-after-sec .nav-divider {
+    display: block;
+    height: 1px;
+    background: #F9F5FF;
+    width: 100%;
+}
+
+/* About Content Section */
+.rh-single-course-hero-after-sec .about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 50px;
+}
+
+.rh-single-course-hero-after-sec .about-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.rh-single-course-hero-after-sec .about-icon {
+    width: 18px;
+    height: 16px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rh-single-course-hero-after-sec .about-text {
+    color: #636363;
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    line-height: 24px;
+    flex: 1;
+}
+
+/* Skills Section */
+.rh-single-course-hero-after-sec .skills-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rh-single-course-hero-after-sec .skills-title {
+    color: #1B1B1B;
+    font-size: 20px;
+    font-family: 'Source Sans Pro', sans-serif;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.rh-single-course-hero-after-sec .skills-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rh-single-course-hero-after-sec .skills-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.rh-single-course-hero-after-sec .skill-tag {
+    background: #F9F5FF;
+    border: 1px solid #F9F5FF;
+    border-radius: 4px;
+    padding: 1px 14px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rh-single-course-hero-after-sec .skill-text {
+    color: #1B1B1B;
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+.rh-single-course-hero-after-sec .view-all-skills {
+    color: #7612FA;
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Details Section */
+.rh-single-course-hero-after-sec .details-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.rh-single-course-hero-after-sec .detail-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 300px;
+    flex: 1;
+}
+
+.rh-single-course-hero-after-sec .detail-title {
+    color: #1B1B1B;
+    font-size: 20px;
+    font-family: 'Source Sans Pro', sans-serif;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.rh-single-course-hero-after-sec .detail-cards {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+.rh-single-course-hero-after-sec .detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 0;
+}
+
+.rh-single-course-hero-after-sec .detail-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.rh-single-course-hero-after-sec .detail-icon-inner {
+    width: 20px;
+    height: 16px;
+    background: #1B1B1B;
+    margin: 4px 2px;
+}
+
+.rh-single-course-hero-after-sec .detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rh-single-course-hero-after-sec .detail-main-text {
+    color: #1B1B1B;
+    font-size: 16px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.rh-single-course-hero-after-sec .detail-sub-text {
+    color: #6C6C6C;
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+.rh-single-course-hero-after-sec .detail-link {
+    color: #7612FA;
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Responsive Design for Hero After Section */
+@media (max-width: 768px) {
+    .rh-single-course-hero-after-sec .nav-tabs {
+        gap: 20px;
+    }
+    
+    .rh-single-course-hero-after-sec .nav-tab {
+        padding: 8px 12px;
+    }
+    
+    .rh-single-course-hero-after-sec .nav-tab-text {
+        font-size: 14px;
+    }
+    
+    .rh-single-course-hero-after-sec .about-content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .rh-single-course-hero-after-sec .about-text {
+        font-size: 13px;
+        line-height: 22px;
+    }
+    
+    .rh-single-course-hero-after-sec .skills-row {
+        gap: 15px;
+    }
+    
+    .rh-single-course-hero-after-sec .skill-tag {
+        min-width: 120px;
+        padding: 1px 10px;
+    }
+    
+    .rh-single-course-hero-after-sec .skill-text {
+        font-size: 12px;
+    }
+    
+    .rh-single-course-hero-after-sec .details-section {
+        gap: 12px;
+    }
+    
+    .rh-single-course-hero-after-sec .detail-cards {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .rh-single-course-hero-after-sec .detail-card {
+        min-width: auto;
+    }
+    
+    .rh-single-course-hero-after-sec .detail-title {
+        font-size: 19px;
+        line-height: 23px;
+    }
+    
+    .rh-single-course-hero-after-sec .detail-main-text {
+        font-size: 15px;
+        line-height: 19px;
+    }
+    
+    .rh-single-course-hero-after-sec .detail-sub-text,
+    .rh-single-course-hero-after-sec .detail-link {
+        font-size: 13px;
+        line-height: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+    .rh-single-course-hero-after-sec .nav-tabs {
+        gap: 15px;
+    }
+    
+    .rh-single-course-hero-after-sec .nav-tab {
+        padding: 6px 10px;
+    }
+    
+    .rh-single-course-hero-after-sec .nav-tab-text {
+        font-size: 13px;
+    }
+    
+    .rh-single-course-hero-after-sec .about-content {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .rh-single-course-hero-after-sec .about-text {
+        font-size: 12px;
+        line-height: 20px;
+    }
+    
+    .rh-single-course-hero-after-sec .skills-row {
+        gap: 10px;
+    }
+    
+    .rh-single-course-hero-after-sec .skill-tag {
+        min-width: 100px;
+        padding: 1px 8px;
+    }
+    
+    .rh-single-course-hero-after-sec .skill-text {
+        font-size: 11px;
+    }
+    
+    .rh-single-course-hero-after-sec .details-section {
+        gap: 8px;
+    }
+    
+    .rh-single-course-hero-after-sec .detail-cards {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .rh-single-course-hero-after-sec .detail-title {
+        font-size: 18px;
+        line-height: 22px;
+    }
+    
+    .rh-single-course-hero-after-sec .detail-main-text {
+        font-size: 14px;
+        line-height: 18px;
+    }
+    
+    .rh-single-course-hero-after-sec .detail-sub-text,
+    .rh-single-course-hero-after-sec .detail-link {
+        font-size: 12px;
+        line-height: 16px;
+    }
+}
+
+{% endstyle %}
+
+{% comment %} Get dynamic date for recent update {% endcomment %}
+{% assign recent_update_date = product.metafields.custom.recent_update_date %}
+{% if recent_update_date == blank %}
+  {% assign recent_update_date = product.created_at %}
+{% endif %}
+
+<div class="rh-single-course-hero-after-sec">
+    <div class="container_rh">
+        <div class="rh-single-course-hero-after-left">
+            <!-- Navigation Tabs -->
+            {% if section.settings.show_navigation_tabs %}
+            <div class="nav-tabs-container">
+                <div class="nav-tabs">
+                    {% if section.settings.show_about_tab %}
+                    <a href="{{ section.settings.about_tab_url | default: '#about' }}" class="nav-tab active">
+                        <div class="nav-tab-text">{{ section.settings.about_tab_text | default: 'About' }}</div>
+                    </a>
+                    {% endif %}
+                    {% if section.settings.show_outcomes_tab %}
+                    <a href="{{ section.settings.outcomes_tab_url | default: '#outcomes' }}" class="nav-tab">
+                        <div class="nav-tab-text">{{ section.settings.outcomes_tab_text | default: 'Outcomes' }}</div>
+                    </a>
+                    {% endif %}
+                    {% if section.settings.show_details_tab %}
+                    <a href="{{ section.settings.details_tab_url | default: '#details' }}" class="nav-tab">
+                        <div class="nav-tab-text">{{ section.settings.details_tab_text | default: 'Details' }}</div>
+                    </a>
+                    {% endif %}
+                    {% if section.settings.show_testimonials_tab %}
+                    <a href="{{ section.settings.testimonials_tab_url | default: '#testimonials' }}" class="nav-tab">
+                        <div class="nav-tab-text">{{ section.settings.testimonials_tab_text | default: 'Testimonials' }}</div>
+                    </a>
+                    {% endif %}
+                </div>
+                <div class="nav-divider"></div>
+            </div>
+            {% endif %}
+
+            <!-- About Content Section -->
+            {% if product.metafields.custom.about_points %}
+            <div class="about-content" id="about">
+                {% for about_point in product.metafields.custom.about_points.value %}
+                <div class="about-item">
+                    <div class="about-icon">
+                        <svg width="18" height="16" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7.67775 15.0518C7.6754 15.0518 7.67267 15.0518 7.67033 15.0518C7.57345 15.0498 7.48204 15.0084 7.41642 14.9373L0.718763 7.6545C0.603919 7.5295 0.593372 7.34122 0.693763 7.20411C0.794153 7.06739 0.976966 7.02051 1.13087 7.09239L7.26095 9.9627C7.31251 9.98692 7.37345 9.9752 7.4129 9.93419L16.7637 0.161139C16.8902 0.0287172 17.0973 0.0142641 17.241 0.128327C17.3848 0.242389 17.418 0.447077 17.3176 0.600592L8.01603 14.8498C8.00275 14.8705 7.98712 14.8893 7.96993 14.9068L7.92892 14.9479C7.86212 15.0143 7.7715 15.0518 7.67775 15.0518Z" fill="#1B1B1B"/>
+                        </svg>
+                    </div>
+                    <div class="about-text">{{ about_point }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Skills Section -->
+            {% if product.metafields.custom.skills_list %}
+            <div class="skills-section" id="outcomes">
+                <div class="skills-title">{{ section.settings.skills_title | default: "Skills you'll gain" }}</div>
+                <div class="skills-container">
+                    <div class="skills-row">
+                        {% for skill in product.metafields.custom.skills_list.value %}
+                        <div class="skill-tag">
+                            <div class="skill-text">{{ skill }}</div>
+                        </div>
+                        {% endfor %}
+                        {% if section.settings.show_view_all_skills %}
+                        <a href="{{ section.settings.view_all_skills_url | default: '/collections/all' }}" class="view-all-skills">
+                            {{ section.settings.view_all_skills_text | default: 'View all skills' }}
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Details Section -->
+            <div class="details-section" id="details">
+                <div class="detail-title">{{ section.settings.details_title | default: 'Details to know' }}</div>
+                <div class="detail-cards">
+                    <!-- Shareable Certificate - Hardcoded -->
+                    <div class="detail-card">
+                        <div class="detail-item">
+                            <img class="detail-icon" src="{{ 'icon-linkedin.png' | asset_url }}" alt="Certificate" width="auto" height="auto" />
+                            <div class="detail-content">
+                                <div class="detail-main-text">Shareable certificate</div>
+                                <div class="detail-sub-text">Add to your LinkedIn profile</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Language Count - From Meta -->
+                    {% if product.metafields.custom.language_count %}
+                    <div class="detail-card">
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <svg width="21" height="17" viewBox="0 0 21 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2.418 16.3526C1.86862 16.3526 1.39841 16.1558 1.00616 15.7648C0.816948 15.5821 0.667174 15.3626 0.566084 15.1197C0.464994 14.8769 0.414733 14.616 0.4184 14.353V2.35775C0.4184 1.80837 0.615121 1.33816 1.00616 0.945919C1.39841 0.554876 1.86982 0.358154 2.418 0.358154H18.4124C18.9618 0.358154 19.432 0.554876 19.8242 0.945919C20.2153 1.33696 20.412 1.80837 20.412 2.35775V14.353C20.412 14.9023 20.2153 15.3725 19.8242 15.7648C19.432 16.1558 18.9618 16.3526 18.4124 16.3526H2.418ZM2.418 14.353H18.4124V2.35775H2.418V14.353ZM5.4168 12.3534H11.4144C11.6975 12.3534 11.935 12.2574 12.1269 12.0655C12.3188 11.8747 12.4148 11.6372 12.4148 11.3542C12.4181 11.222 12.3942 11.0906 12.3447 10.9681C12.2952 10.8455 12.2211 10.7344 12.1269 10.6416C12.0341 10.5476 11.923 10.4735 11.8004 10.424C11.6779 10.3745 11.5465 10.3506 11.4144 10.3538H5.4168C5.28486 10.3507 5.15369 10.3746 5.03136 10.4241C4.90902 10.4736 4.79812 10.5476 4.70548 10.6416C4.61134 10.7344 4.53722 10.8455 4.48771 10.9681C4.43819 11.0906 4.41433 11.222 4.4176 11.3542C4.4176 11.6372 4.51356 11.8747 4.70548 12.0667C4.89741 12.2586 5.13371 12.3534 5.4168 12.3534ZM9.416 8.35535H15.4136C15.6967 8.35535 15.9342 8.25939 16.1261 8.06747C16.318 7.87555 16.414 7.63924 16.414 7.35615C16.4173 7.22402 16.3934 7.09262 16.3439 6.97006C16.2944 6.84751 16.2203 6.73642 16.1261 6.64364C16.0333 6.5495 15.9222 6.47538 15.7997 6.42586C15.6771 6.37635 15.5457 6.35249 15.4136 6.35575H9.416C9.28386 6.35249 9.15246 6.37635 9.02991 6.42586C8.90736 6.47538 8.79626 6.5495 8.70348 6.64364C8.60934 6.73642 8.53522 6.84751 8.48571 6.97006C8.43619 7.09262 8.41233 7.22402 8.4156 7.35615C8.4156 7.63924 8.51156 7.87675 8.70348 8.06747C8.89541 8.25939 9.13291 8.35535 9.416 8.35535ZM5.4168 8.35535C5.70109 8.35535 5.93739 8.25939 6.12931 8.06747C6.32124 7.87555 6.4172 7.63924 6.4172 7.35615C6.42047 7.22402 6.39661 7.09262 6.34709 6.97006C6.29758 6.84751 6.22346 6.73642 6.12931 6.64364C6.03654 6.5495 5.92544 6.47538 5.80289 6.42586C5.68034 6.37635 5.54894 6.35249 5.4168 6.35575C5.28486 6.35265 5.15369 6.37659 5.03136 6.4261C4.90902 6.47561 4.79812 6.54965 4.70548 6.64364C4.61134 6.73642 4.53722 6.84751 4.48771 6.97006C4.43819 7.09262 4.41433 7.22402 4.4176 7.35615C4.4176 7.63924 4.51356 7.87675 4.70548 8.06747C4.89741 8.25939 5.13371 8.35535 5.4168 8.35535ZM15.4136 12.3534C15.6967 12.3534 15.9342 12.2574 16.1261 12.0655C16.318 11.8747 16.414 11.6372 16.414 11.3542C16.4173 11.222 16.3934 11.0906 16.3439 10.9681C16.2944 10.8455 16.2203 10.7344 16.1261 10.6416C16.0333 10.5475 15.9222 10.4734 15.7997 10.4239C15.6771 10.3743 15.5457 10.3505 15.4136 10.3538C15.2815 10.3505 15.1501 10.3743 15.0275 10.4239C14.905 10.4734 14.7939 10.5475 14.7011 10.6416C14.6069 10.7344 14.5328 10.8455 14.4833 10.9681C14.4338 11.0906 14.4099 11.222 14.4132 11.3542C14.4132 11.6372 14.5092 11.8747 14.7011 12.0667C14.893 12.2586 15.1305 12.3534 15.4136 12.3534Z" fill="#1B1B1B"/>
+                                </svg>
+                            </div>
+                            <div class="detail-content">
+                                <div class="detail-main-text">Taught in English</div>
+                                <div class="detail-link">{{ product.metafields.custom.language_count }} languages available</div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Recent Update - Dynamic Date -->
+                    <div class="detail-card">
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1.55479 16.9527C1.43567 16.9555 1.31723 16.9342 1.20654 16.8901C1.09586 16.846 0.995217 16.78 0.91065 16.696C0.824996 16.6137 0.757409 16.5144 0.712184 16.4046C0.666959 16.2947 0.645086 16.1767 0.647955 16.0579C0.647955 15.806 0.73432 15.5901 0.907051 15.4161C0.989925 15.3305 1.08961 15.263 1.19985 15.2178C1.31008 15.1726 1.42848 15.1507 1.54759 15.1534H1.84747V9.15585C1.84747 7.70683 2.2937 6.43294 3.18494 5.33178C4.07618 4.23302 5.22892 3.55049 6.64556 3.283V1.95873C6.64556 1.62526 6.76191 1.34217 6.99581 1.10947C7.10593 0.99616 7.2381 0.906623 7.38417 0.846381C7.53023 0.786139 7.6871 0.756471 7.84508 0.759207C8.17854 0.759207 8.46163 0.87556 8.69433 1.10947C8.92824 1.34217 9.04459 1.62526 9.04459 1.95873V3.283C10.46 3.54929 11.614 4.23302 12.5052 5.33178C13.3989 6.43294 13.8427 7.70803 13.8427 9.15585V15.1534H14.1426C14.3981 15.1534 14.6104 15.2398 14.7831 15.4101C14.8678 15.493 14.9344 15.5925 14.979 15.7023C15.0236 15.8121 15.0451 15.9298 15.0422 16.0483C15.0422 16.3002 14.9558 16.5161 14.7843 16.69C14.7013 16.7758 14.6014 16.8434 14.4909 16.8886C14.3805 16.9338 14.2619 16.9557 14.1426 16.9527H1.55479ZM7.84028 19.9515C7.34368 19.9515 6.92025 19.7752 6.56999 19.4237C6.40077 19.2586 6.26701 19.0606 6.17688 18.842C6.08675 18.6234 6.04215 18.3887 6.04579 18.1522H9.64435C9.64435 18.6524 9.46803 19.0759 9.11417 19.4273C8.94846 19.5965 8.75008 19.7302 8.53109 19.8203C8.31209 19.9104 8.07706 19.9551 7.84028 19.9515ZM3.64675 15.1534H12.0434V9.15585C12.0434 7.98991 11.6356 6.99791 10.8199 6.18104C10.003 5.36536 9.01101 4.95753 7.84508 4.95753C6.67914 4.95753 5.68714 5.36536 4.87027 6.18104C4.05459 6.99911 3.64675 7.99111 3.64675 9.15585V15.1534Z" fill="#1B1B1B"/>
+                                </svg>
+                            </div>
+                            <div class="detail-content">
+                                <div class="detail-main-text">Recently updated!</div>
+                                <div class="detail-sub-text">{{ recent_update_date | date: "%B %Y" }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Navigation tab functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const navTabs = document.querySelectorAll('.nav-tab');
+        
+        navTabs.forEach(tab => {
+            tab.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all tabs
+                navTabs.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Get the href value and scroll to the section
+                const target = this.getAttribute('href');
+                const targetSection = document.querySelector(target);
+                
+                if (targetSection) {
+                    // Smooth scroll to the section
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                
+                console.log('Tab clicked:', target);
+            });
+        });
+    });
+</script>
+
+{% schema %}
+{
+  "name": "Course Hero After Section",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "top_padding",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Navigation Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation_tabs",
+      "label": "Show Navigation Tabs",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_about_tab",
+      "label": "Show About Tab",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "about_tab_text",
+      "label": "About Tab Text",
+      "default": "About"
+    },
+    {
+      "type": "url",
+      "id": "about_tab_url",
+      "label": "About Tab URL",
+      "info": "Leave empty to use default anchor link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_outcomes_tab",
+      "label": "Show Outcomes Tab",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "outcomes_tab_text",
+      "label": "Outcomes Tab Text",
+      "default": "Outcomes"
+    },
+    {
+      "type": "url",
+      "id": "outcomes_tab_url",
+      "label": "Outcomes Tab URL",
+      "info": "Leave empty to use default anchor link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_details_tab",
+      "label": "Show Details Tab",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "details_tab_text",
+      "label": "Details Tab Text",
+      "default": "Details"
+    },
+    {
+      "type": "url",
+      "id": "details_tab_url",
+      "label": "Details Tab URL",
+      "info": "Leave empty to use default anchor link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_testimonials_tab",
+      "label": "Show Testimonials Tab",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "testimonials_tab_text",
+      "label": "Testimonials Tab Text",
+      "default": "Testimonials"
+    },
+    {
+      "type": "url",
+      "id": "testimonials_tab_url",
+      "label": "Testimonials Tab URL",
+      "info": "Leave empty to use default anchor link"
+    },
+    {
+      "type": "header",
+      "content": "Skills Section"
+    },
+    {
+      "type": "text",
+      "id": "skills_title",
+      "label": "Skills Section Title",
+      "default": "Skills you'll gain"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all_skills",
+      "label": "Show View All Skills Link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_skills_text",
+      "label": "View All Skills Text",
+      "default": "View all skills"
+    },
+    {
+      "type": "url",
+      "id": "view_all_skills_url",
+      "label": "View All Skills URL",
+      "default": "/collections/all"
+    },
+    {
+      "type": "header",
+      "content": "Details Section"
+    },
+    {
+      "type": "text",
+      "id": "details_title",
+      "label": "Details Section Title",
+      "default": "Details to know"
+    },
+    {
+      "type": "header",
+      "content": "Metafield Configuration"
+    },
+    {
+      "type": "paragraph",
+      "content": "This section pulls data from product metafields. Configure the following metafields for your products:"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.about_points (list of text) - About section points"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.skills_list (list of text) - Skills list"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.language_count (text) - Number of available languages"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.recent_update_date (date) - Recent update date (falls back to product creation date)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SA Course Hero After Section"
+    }
+  ]
+}
+{% endschema %}

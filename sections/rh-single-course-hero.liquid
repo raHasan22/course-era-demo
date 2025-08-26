@@ -1,0 +1,811 @@
+{% style %}
+    .rh-single-course-hero-sec {
+    background: #fbfcff;
+    {% if section.settings.background_image %}
+    background: url({{ section.settings.background_image | image_url }}) no-repeat center center;
+    {% else %}
+    background: url({{ 'email-signup-banner-background.svg' | asset_url }}) no-repeat center center;
+    {% endif %}
+    background-size: contain;
+    padding: {{ section.settings.top_padding | default: 160 }}px 20px {{ section.settings.bottom_padding | default: 50 }}px;
+    {% if section.settings.top_margin != blank %}
+    margin-top: {{ section.settings.top_margin }}px;
+    {% endif %}
+    position: relative;
+}
+
+.rh-single-course-hero-sec .container_rh {
+    max-width: 1300px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 120px;
+    justify-content: space-between;
+    align-items: stretch;
+}
+
+/* Left Section */
+.rh-single-course-hero-sec .rh-single-course-hero-left {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.rh-single-course-hero-sec .hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.rh-single-course-hero-sec .main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rh-single-course-hero-sec .title-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rh-single-course-hero-sec .logo-title-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.rh-single-course-hero-sec .logo_rh {
+    max-width: 209px;
+    height: auto;
+}
+
+.rh-single-course-hero-sec .title_rh {
+    color: #1B1B1B;
+    font-size: 44px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    line-height: 52px;
+    word-wrap: break-word;
+}
+
+.rh-single-course-hero-sec .subtitile_rh {
+    color: #636363;
+    font-size: 22px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    word-wrap: break-word;
+}
+
+.rh-single-course-hero-sec .instructor-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rh-single-course-hero-sec .instructor-avatar {
+    width: 36px;
+    height: 36px;
+    background: white;
+    overflow: hidden;
+    border-radius: 18px;
+    outline: 1px #E8EEF7 solid;
+    outline-offset: -1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rh-single-course-hero-sec .avatar-img {
+    width: 30px;
+    height: 30px;
+    border-radius: 15px;
+}
+
+.rh-single-course-hero-sec .instructor-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.rh-single-course-hero-sec .instructor-label {
+    color: #0F1114;
+    font-size: 16px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.rh-single-course-hero-sec .instructor-name {
+    color: #0F1114;
+    font-size: 16px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    text-decoration: underline;
+    line-height: 24px;
+}
+
+.rh-single-course-hero-sec .enroll-form {
+    display: inline-block;
+}
+
+.rh-single-course-hero-sec .enroll-button {
+    background: linear-gradient(129deg, #40DDFF 0%, #7612FA 25%, #FA12E3 100%);
+    box-shadow: 0px 0px 0px 1px #0056D2 inset;
+    border-radius: 4px;
+    padding: 16px 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    max-width: 259px;
+    width: 100%;
+    transition: transform 0.2s ease;
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+.rh-single-course-hero-sec .enroll-button:hover {
+    transform: translateY(-2px);
+}
+
+.rh-single-course-hero-sec .enroll-text {
+    color: white;
+    font-size: 20px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    line-height: 24px;
+    text-align: center;
+}
+
+.rh-single-course-hero-sec .enrollment-stats {
+    display: flex;
+    align-items: center;
+}
+
+.rh-single-course-hero-sec .enrollment-number {
+    color: #0F1114;
+    font-size: 20px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    line-height: 24px;
+}
+
+.rh-single-course-hero-sec .enrollment-text {
+    color: #0F1114;
+    font-size: 20px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.rh-single-course-hero-sec .course-details {
+    padding: 15px;
+    background: white;
+    box-shadow: 0px 4px 6px rgba(67, 46, 134, 0.04);
+    border-radius: 10px;
+    outline: 1px #CECEEA solid;
+    outline-offset: -1px;
+    display: flex;
+    align-items: flex-end;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.rh-single-course-hero-sec .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 60px;
+}
+
+.rh-single-course-hero-sec .detail-title {
+    color: #1B1B1B;
+    font-size: 16px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600;
+    line-height: 24px;
+    text-decoration: underline;
+}
+
+.rh-single-course-hero-sec .detail-subtitle {
+    color: #636363;
+    font-size: 12px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    line-height: 20px;
+    word-wrap: break-word;
+}
+
+.rh-single-course-hero-sec .rating-section {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.rh-single-course-hero-sec .rating-number {
+    color: #1B1B1B;
+    font-size: 16px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600;
+    line-height: 28px;
+}
+
+.rh-single-course-hero-sec .star-icon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Right Section */
+.rh-single-course-hero-sec .rh-single-course-hero-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding-left: 15px;
+    padding-bottom: 15px;
+}
+
+.rh-single-course-hero-sec .hero-image-container {
+    position: relative;
+    border-radius: 10px;
+    width: 100%;
+    height: 100%;
+}
+.rh-single-course-hero-sec .hero-image-container::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: -15px;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(92.19deg, rgba(64, 221, 255, 0.25) 0%, rgba(118, 18, 250, 0.25) 25.08%, rgba(250, 18, 227, 0.25) 100%);
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.rh-single-course-hero-sec .hero-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    z-index: 2;
+    object-fit: cover;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .rh-single-course-hero-sec .container_rh {
+        gap: 80px;
+    }
+    
+    .rh-single-course-hero-sec .title_rh {
+        font-size: 40px;
+        line-height: 48px;
+    }
+    
+    .rh-single-course-hero-sec .subtitile_rh {
+        font-size: 20px;
+    }
+    
+    .rh-single-course-hero-sec .enroll-text {
+        font-size: 18px;
+    }
+    
+    .rh-single-course-hero-sec .enrollment-number,
+    .rh-single-course-hero-sec .enrollment-text {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .rh-single-course-hero-sec .container_rh {
+        gap: 60px;
+    }
+    
+    .rh-single-course-hero-sec .rh-single-course-hero-left {
+        flex: 1;
+        width: 50%;
+    }
+    
+    .rh-single-course-hero-sec .rh-single-course-hero-right {
+        flex: 1;
+        width: 50%;
+    }
+    
+    .rh-single-course-hero-sec .title_rh {
+        font-size: 36px;
+        line-height: 44px;
+    }
+    
+    .rh-single-course-hero-sec .subtitile_rh {
+        font-size: 18px;
+    }
+    
+    .rh-single-course-hero-sec .enroll-text {
+        font-size: 17px;
+    }
+    
+    .rh-single-course-hero-sec .enrollment-number,
+    .rh-single-course-hero-sec .enrollment-text {
+        font-size: 17px;
+    }
+    
+    .rh-single-course-hero-sec .detail-title {
+        font-size: 15px;
+    }
+    
+    .rh-single-course-hero-sec .detail-subtitle {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .rh-single-course-hero-sec .container_rh {
+        gap: 60px;
+    }
+    
+    .rh-single-course-hero-sec .title_rh {
+        font-size: 36px;
+        line-height: 44px;
+    }
+    
+    .rh-single-course-hero-sec .subtitile_rh {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    .rh-single-course-hero-sec .container_rh {
+        flex-direction: column;
+        gap: 50px;
+        text-align: center;
+    }
+    
+    .rh-single-course-hero-sec .rh-single-course-hero-left {
+        width: 100%;
+    }
+    
+    .rh-single-course-hero-sec .rh-single-course-hero-right {
+        width: 100%;
+    }
+    .rh-single-course-hero-sec .logo-title-wrapper{
+        align-items: center;
+    }
+    
+    .rh-single-course-hero-sec .title_rh {
+        font-size: 32px;
+        line-height: 40px;
+        text-align: center;
+    }
+    
+    .rh-single-course-hero-sec .subtitile_rh {
+        font-size: 17px;
+        text-align: center;
+    }
+    
+    .rh-single-course-hero-sec .instructor-section {
+        justify-content: center;
+    }
+    
+    .rh-single-course-hero-sec .enroll-button {
+        margin: 0 auto;
+        padding: 10px 30px;
+    }
+    
+    .rh-single-course-hero-sec .enroll-text {
+        font-size: 16px;
+    }
+    
+    .rh-single-course-hero-sec .enrollment-stats {
+        justify-content: center;
+    }
+    
+    .rh-single-course-hero-sec .enrollment-number,
+    .rh-single-course-hero-sec .enrollment-text {
+        font-size: 16px;
+    }
+    
+    .rh-single-course-hero-sec .course-details {
+        align-items: center;
+        justify-content: space-around;
+        gap: 25px;
+        text-align: center;
+    }
+    
+    .rh-single-course-hero-sec .detail-item {
+        min-width: auto;
+        align-items: center;
+    }
+    
+    .rh-single-course-hero-sec .detail-title {
+        font-size: 14px;
+    }
+    
+    .rh-single-course-hero-sec .detail-subtitle {
+        font-size: 10px;
+    }
+    
+    .rh-single-course-hero-sec .hero-image-container {
+        max-width: 450px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .rh-single-course-hero-sec {
+        padding: 100px 20px 50px;
+    }
+    
+    .rh-single-course-hero-sec .container_rh {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    .rh-single-course-hero-sec .rh-single-course-hero-left {
+        width: 100%;
+    }
+    
+    .rh-single-course-hero-sec .rh-single-course-hero-right {
+        width: 100%;
+    }
+    
+    .rh-single-course-hero-sec .title_rh {
+        font-size: 28px;
+        line-height: 36px;
+    }
+    
+    .rh-single-course-hero-sec .subtitile_rh {
+        font-size: 16px;
+    }
+    
+    .rh-single-course-hero-sec .enroll-text {
+        font-size: 15px;
+    }
+    
+    .rh-single-course-hero-sec .enrollment-number,
+    .rh-single-course-hero-sec .enrollment-text {
+        font-size: 15px;
+    }
+    
+    .rh-single-course-hero-sec .course-details {
+        align-items: center;
+        justify-content: space-around;
+        gap: 25px;
+    }
+    
+    .rh-single-course-hero-sec .detail-item {
+        min-width: auto;
+        gap: 0px;
+    }
+    
+    .rh-single-course-hero-sec .detail-title {
+        font-size: 13px;
+    }
+    
+    .rh-single-course-hero-sec .detail-subtitle {
+        font-size: 9px;
+    }
+    
+    .rh-single-course-hero-sec .hero-image-container {
+        max-width: 400px;
+        margin: 0 auto;
+        transform: perspective(1000px) rotateY(0deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .rh-single-course-hero-sec {
+        padding: 80px 15px 40px;
+    }
+    
+    .rh-single-course-hero-sec .title_rh {
+        font-size: 24px;
+        line-height: 32px;
+    }
+    
+    .rh-single-course-hero-sec .subtitile_rh {
+        font-size: 14px;
+    }
+    
+    .rh-single-course-hero-sec .enroll-text {
+        font-size: 14px;
+    }
+    
+    .rh-single-course-hero-sec .enrollment-number,
+    .rh-single-course-hero-sec .enrollment-text {
+        font-size: 14px;
+    }
+    
+    .rh-single-course-hero-sec .course-details {
+        padding: 12px;
+        gap: 12px;
+    }
+    
+    .rh-single-course-hero-sec .detail-title {
+        font-size: 12px;
+    }
+    
+    .rh-single-course-hero-sec .detail-subtitle {
+        font-size: 8px;
+    }
+    
+    .rh-single-course-hero-sec .hero-image-container {
+        transform: perspective(1000px) rotateY(0deg);
+    }
+}
+{% endstyle %}
+
+<div class="rh-single-course-hero-sec">
+  <div class="container_rh">
+    <div class="rh-single-course-hero-left">
+      <div class="hero-content">
+        <div class="main-content">
+          <div class="title-section">
+            <div class="logo-title-wrapper">
+              {% if product.metafields.custom.course_logo %}
+                <img
+                  class="logo_rh"
+                  src="{{ product.metafields.custom.course_logo | image_url: width: 209 }}"
+                  alt="{{ product.metafields.custom.course_logo.alt | default: 'Course Logo' }}"
+                  loading="lazy"
+                  height="auto"
+                  width="auto"
+                />
+              {% endif %}
+              <div class="title_rh">
+                {{ product.metafields.custom.course_title | default: product.title }}
+              </div>
+            </div>
+            <div class="subtitle_rh">
+              {{ product.metafields.custom.course_subtitle | default: product.description | strip_html | truncate: 150 }}
+            </div>
+          </div>
+          
+          {% if product.metafields.custom.instructor_name %}
+            <div class="instructor-section">
+              {% if product.metafields.custom.instructor_avatar %}
+                <div class="instructor-avatar">
+                  <img
+                    class="avatar-img"
+                    src="{{ product.metafields.custom.instructor_avatar | image_url: width: 30 }}"
+                    alt="{{ product.metafields.custom.instructor_name }}"
+                    loading="lazy"
+                    height="auto"
+                    width="auto"
+                  />
+                </div>
+              {% endif %}
+                <div class="instructor-info">
+                 <div class="instructor-label">Instructor:</div>
+                 <div class="instructor-name">{{ product.metafields.custom.instructor_name }}</div>
+               </div>
+            </div>
+          {% endif %}
+        </div>
+        
+        <form action="/cart/add" method="post" enctype="multipart/form-data" class="enroll-form">
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <input type="hidden" name="return_to" value="/checkout">
+          <button type="submit" class="enroll-button">
+            <div class="enroll-text">{{ product.metafields.custom.enroll_button_text | default: 'Enroll Now' }}</div>
+          </button>
+        </form>
+      </div>
+      
+             {% if product.metafields.custom.enrollment_number %}
+         <div class="enrollment-stats">
+           <span class="enrollment-number">{{ product.metafields.custom.enrollment_number }}</span>&nbsp;
+           <span class="enrollment-text">already enrolled</span>
+         </div>
+       {% endif %}
+      
+      {% assign has_course_details = false %}
+      {% if product.metafields.custom.course_series or product.metafields.custom.course_rating or product.metafields.custom.course_schedule or product.metafields.custom.course_level or product.metafields.custom.course_duration %}
+        {% assign has_course_details = true %}
+      {% endif %}
+      
+      {% if has_course_details %}
+        <div class="course-details">
+          {% if product.metafields.custom.course_series %}
+            <div class="detail-item">
+              <div class="detail-title">{{ product.metafields.custom.course_series }}</div>
+              <div class="detail-subtitle">{{ product.metafields.custom.course_series_subtitle | default: 'Get in-depth knowledge of a subject' }}</div>
+            </div>
+          {% endif %}
+          
+          {% if product.metafields.custom.course_rating %}
+            <div class="detail-item">
+              <div class="rating-section">
+                <div class="rating-number">{{ product.metafields.custom.course_rating }}</div>
+                <div class="star-icon">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6.99999 11.4331L3.58299 13.4741C3.45571 13.5507 3.30846 13.5877 3.16008 13.5802C3.0117 13.5727 2.86892 13.5212 2.74999 13.4321C2.63545 13.3442 2.54866 13.2251 2.49999 13.0891C2.44481 12.9459 2.43779 12.7887 2.47999 12.6411L3.37499 8.82811L0.354989 6.26611C0.236799 6.16723 0.155703 6.03112 0.124989 5.88011C0.0967461 5.73828 0.103612 5.59169 0.144989 5.45311C0.184663 5.3179 0.264959 5.19815 0.374989 5.11011C0.49459 5.01624 0.640174 4.96143 0.791989 4.95311L4.74999 4.60011L6.31299 0.975113C6.3704 0.840046 6.46599 0.72467 6.58802 0.643137C6.71006 0.561604 6.85323 0.517458 6.99999 0.516113C7.14701 0.516277 7.29072 0.559822 7.4131 0.641293C7.53549 0.722765 7.63111 0.83854 7.68799 0.974113L9.24999 4.62011L13.208 4.95311C13.375 4.96711 13.514 5.02311 13.625 5.12011C13.7322 5.21379 13.8113 5.33532 13.8537 5.47123C13.8961 5.60714 13.9 5.75212 13.865 5.89011C13.8256 6.03715 13.7418 6.16845 13.625 6.26611L10.625 8.82811L11.521 12.6411C11.5632 12.7887 11.5562 12.9459 11.501 13.0891C11.4525 13.2254 11.3657 13.3449 11.251 13.4331C11.1319 13.5222 10.9888 13.5737 10.8403 13.581C10.6917 13.5883 10.5443 13.5511 10.417 13.4741L6.99999 11.4331Z" fill="#7612FA"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="detail-subtitle">({{ product.metafields.custom.review_count | default: '46' }} reviews)</div>
+            </div>
+          {% endif %}
+          
+          {% if product.metafields.custom.course_schedule %}
+            <div class="detail-item">
+              <div class="detail-title">{{ product.metafields.custom.course_schedule }}</div>
+              <div class="detail-subtitle">{{ product.metafields.custom.course_schedule_subtitle | default: 'Learn at your own pace' }}</div>
+            </div>
+          {% endif %}
+          
+          {% if product.metafields.custom.course_level %}
+            <div class="detail-item">
+              <div class="detail-title">{{ product.metafields.custom.course_level }} level</div>
+              <div class="detail-subtitle">{{ product.metafields.custom.course_level_subtitle | default: 'Recommended experience' }}</div>
+            </div>
+          {% endif %}
+          
+          {% if product.metafields.custom.course_duration %}
+            <div class="detail-item">
+              <div class="detail-title">{{ product.metafields.custom.course_duration }}</div>
+              <div class="detail-subtitle">{{ product.metafields.custom.course_duration_subtitle | default: 'at 10 hours a week' }}</div>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+    
+    <div class="rh-single-course-hero-right">
+      <div class="hero-image-container">
+        {% if product.metafields.custom.hero_image %}
+          <img
+            class="hero-image"
+            src="{{ product.metafields.custom.hero_image | image_url: width: 443, height: 539, crop: 'center' }}"
+            alt="{{ product.metafields.custom.hero_image.alt | default: product.title }}"
+            loading="lazy"
+            height="auto"
+            width="auto"
+          />
+        {% elsif product.featured_image %}
+          <img
+            class="hero-image"
+            src="{{ product.featured_image | image_url: width: 443, height: 539, crop: 'center' }}"
+            alt="{{ product.featured_image.alt | default: product.title }}"
+            loading="lazy"
+            height="auto"
+            width="auto"
+          />
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Course Hero Section",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image",
+      "info": "Background image for the section"
+    },
+    {
+      "type": "range",
+      "id": "top_padding",
+      "min": 0,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 160
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "min": 0,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "top_margin",
+      "min": -400,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Top Margin",
+      "info": "Can be negative to move section up",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Metafield Configuration"
+    },
+    {
+      "type": "paragraph",
+      "content": "This section pulls data from product metafields. Configure the following metafields for your products:"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.course_logo (image) - Course logo"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.course_title (text) - Course title (falls back to product title)"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.course_subtitle (text) - Course subtitle (falls back to product description)"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.instructor_name (text) - Instructor name"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.instructor_avatar (image) - Instructor avatar"
+    },
+    
+    {
+      "type": "paragraph",
+      "content": "• custom.enroll_button_text (text) - Enroll button text"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.enroll_button_url (url) - Enroll button URL"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.enrollment_number (text) - Number of enrolled students"
+    },
+    
+    {
+      "type": "paragraph",
+      "content": "• custom.hero_image (image) - Hero image (falls back to product image)"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.course_series (text) - Course series info"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.course_rating (text) - Course rating"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.review_count (text) - Number of reviews"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.course_schedule (text) - Course schedule"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.course_level (text) - Course level"
+    },
+    {
+      "type": "paragraph",
+      "content": "• custom.course_duration (text) - Course duration"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SA Course Hero Section"
+    }
+  ]
+}
+{% endschema %}
